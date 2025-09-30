@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>{% block title %}생활안심알리미{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
+  <style>
+    .flash {
+      padding: 1rem;
+      margin: 1rem 2rem; /* Add some margin for layout */
+      border-radius: 4px;
+      border: 1px solid transparent;
+      opacity: 1;
+      transition: opacity 0.6s ease-in-out;
+      position: fixed; /* Position it relative to the viewport */
+      top: 80px; /* Position from the top */
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 1000; /* Ensure it's on top */
+      min-width: 300px; /* Give it a minimum width */
+      text-align: center;
+    }
+    .flash.success {
+      color: #155724;
+      background-color: #d4edda;
+      border-color: #c3e6cb;
+    }
+    .flash.danger {
+      color: #721c24;
+      background-color: #f8d7da;
+      border-color: #f5c6cb;
+    }
+    .flash.info {
+        color: #0c5460;
+        background-color: #d1ecf1;
+        border-color: #bee5eb;
+    }
+  </style>
+</head>
+<body>
+    <nav class="main-nav">
+        <div class="nav-wrapper">
+            <a href="{{ url_for('index') }}" class="nav-logo">
+                <img src="{{ url_for('static', filename='images/logo.png') }}" alt="생활안심알리미 로고">생활안심알리미
+            </a>
+            <div class="nav-links">
+                {% if g.user %}
+                    <span class="nav-user">{{ g.user['username'] }}님</span>
+                    <a href="{{ url_for('logout') }}">
+                        <img src="{{ url_for('static', filename='images/logout.png') }}" alt="로그아웃 아이콘" class="nav-icon">로그아웃
+                    </a>
+                    <a href="#">
+                        <img src="{{ url_for('static', filename='images/alert.png') }}" alt="알림" class="nav-icon">알림
+                    </a>
+                {% else %}
+                    <a href="{{ url_for('login') }}">
+                        <img src="{{ url_for('static', filename='images/login.png') }}" alt="로그인 아이콘" class="nav-icon">로그인</a>
+                    <a href="{{ url_for('signup') }}">
+                        <img src="{{ url_for('static', filename='images/signup.png') }}" alt="회원가입 아이콘" class="nav-icon">회원가입</a>
+                    <a href="#">
+                        <img src="{{ url_for('static', filename='images/alert.png') }}" alt="알림" class="nav-icon">알림</a>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+
+    <nav class="secondary-nav">
+        <div class="nav-wrapper">
+            <ul>
+                <li><a href="#">사용량 조회</a></li>
+                <li><a href="#">이상 감지</a></li>
+                <li><a href="{{ url_for('notice_page') }}">공지사항</a></li>
+                <li><a href="{{ url_for('contact_list_page') }}">연락망</a></li>
+            </ul>
+        </div>
+    </nav>
+
+  <main class="content">
+    <header>
+      {% block header %}{% endblock %}
+    </header>
+    {% for category, message in get_flashed_messages(with_categories=true) %}
+      <div class="flash {{ category }}">{{ message }}</div>
+    {% endfor %}
+    {% block content %}{% endblock %}
+  </main>
+
+    </div>
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const flashMessages = document.querySelectorAll('.flash');
+    flashMessages.forEach(function(message) {
+      setTimeout(() => {
+        message.style.opacity = '0';
+        setTimeout(() => {
+          message.remove();
+        }, 600); // Matches CSS transition duration
+      }, 1000); // 1 seconds
+    });
+  });
+</script>
+</body>
+</html>

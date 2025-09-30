@@ -1,0 +1,219 @@
+body {
+    font-family: sans-serif;
+    margin: 0;
+    background-color: #F8FAFC; /* 여백 부분의 배경색 */
+}
+
+.nav-wrapper {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.main-nav {
+    padding: 10px 20px;
+    background-color: #ffffff;
+    border-bottom: 1px solid #dee2e6;
+}
+
+.nav-logo{
+    padding-top: 20px;
+    font-size: 18;
+    font-weight: 600;
+    color: #88A7C2;
+    text-decoration: none;
+}
+
+.nav-logo img {
+    height: 30px;
+    width: auto;
+}
+
+/* 로그인, 회원가입, 알림 */
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    position: relative;
+    top: 40px;
+}
+
+.nav-links a,
+.nav-user {
+    text-decoration: none;
+    color: #333;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    font-size: 14px;
+}
+
+.nav-links .material-symbols-outlined {
+    font-size: 24px;
+}
+
+/* Navigation icon styles */
+.nav-icon {
+    height: 20px;
+    width: auto;
+    margin-right: 5px;
+    vertical-align: middle;
+}
+
+/* --- Secondary Nav Bar --- */
+.secondary-nav {
+    background-color: #ffffff;
+    border-bottom: 2px solid #E4E4E4;
+}
+
+.secondary-nav .nav-wrapper ul {
+    display: flex;
+    justify-content: center;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    width: 100%;
+}
+
+.secondary-nav a {
+    display: block;
+    padding: 10px 30px;
+    margin-right: 20px;
+    text-decoration: none;
+    color: #343a40;
+    font-weight: 500;
+    font-size: 17px;
+}
+
+.content {
+    max-width: 1200px;
+    margin: 0px auto;
+    padding: 20px;
+    background-color: #F8FAFC;
+}
+
+.flash {
+    padding: 1em;
+    margin: 1em 0;
+    border: 1px solid #ccc;
+    background: #f0f0f0;
+}
+.flash.success { background: #9f9; }
+.flash.danger { background: #f99; }
+
+/* Main content layout */
+.main-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 60px;
+    padding: 50px 20px;
+    margin-top: 60px;
+}
+
+.main-image img {
+    padding-top: 20px;
+    max-width: 460px;
+    height: auto;
+    border-radius: 15px;
+}
+
+.main-text {
+    text-align: center;
+    padding-bottom: 50px;
+}
+
+.app-name {
+    font-size: 36px;
+    color: #3C5E7B;
+    font-weight: 600;
+}
+
+.main-text p {
+    font-size: 22px;
+    color: #242424;
+    padding: 7px;
+    font-weight: 400;
+}
+
+.main-text p a {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    text-decoration-color: #3b3b3b;
+}
+
+.main-text p a:visited {
+    color: #242424;
+}
+
+.main-text p a:hover {
+    color: #242424;
+    font-weight: 500;
+}
+
+/* main.html */
+.main-content {
+    text-align: center;
+    padding: 80px 20px;
+    font-size: 22px; /* Make text bigger */
+    color: #343a40;
+}
+
+.today_date {
+    font-size: 38px;
+    font-weight: 500;
+    color: black;
+}
+
+/* Status Boxes on Main Page */
+.status-boxes {
+  display: flex;
+  justify-content: center;
+  gap: 30px; /* Space between boxes */
+  margin-top: 40px; /* Space below the date */
+}
+
+.status-box {
+  background-color: #ffffff;
+  border: 1px solid #ffffff;
+  border-radius: 28px;
+  padding: 28px 38px;
+  text-align: center;
+  width: 150px; /* Give the boxes a fixed width */
+  height: 120px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* .status-box:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+} */
+
+.status-box .box-title {
+  display: block;
+  font-size: 18px;
+  color: #343a40; /* A muted color for the title */
+  margin-bottom: 0px;
+}
+
+.status-box .box-value {
+  display: block;
+  font-size: 46px;
+  font-weight: 500;
+  color: #343a40;
+}
+
+/* Specific colors for warning and danger */
+.status-box.warning .box-title,
+.status-box.warning .box-value {
+  color: #FF8233; /* Yellow */
+}
+
+.status-box.danger .box-title,
+.status-box.danger .box-value {
+  color: #dc3545; /* Red */
+}

@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+
+{% block title %}
+홈 - 생활안심알리미
+{% endblock %}
+
+{% block content %}
+<div class="main-container">
+    <div class="main-image">
+        <img src="{{ url_for('static', filename='images/main.png') }}" alt="메인 이미지">
+    </div>
+    <div class="main-text">
+        <p><span class="app-name">"생활안심알리미"</span> 는</p>
+        <p>생활 반응형 인공지능 AI 서비스입니다.</p>
+        <p>서비스를 이용하시려면 <a href="{{ url_for('login') }}">로그인</a>을 해주세요.</p>
+
+    </div>
+</div>
+{% endblock %}
