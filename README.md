@@ -42,3 +42,43 @@
 ---
 
 ## 📂 프로젝트 구조  
+Life-Responsive-AI/
+├── client/ # 프론트엔드 (HTML, CSS, JS)
+│ ├── static/
+│ │ ├── css/
+│ │ ├── js/
+│ │ └── images/
+│ └── *.html
+├── server/ # 백엔드 (Node.js, Express)
+│ ├── controllers/ # 비즈니스 로직
+│ ├── routes/ # API 라우트
+│ ├── db/ # MongoDB 연결 모듈
+│ └── server.js
+└── data/ # CSV 데이터 (import용)
+
+yaml
+코드 복사
+
+---
+
+## ⚙️ 실행 방법  
+
+### 1. 저장소 클론
+```bash
+git clone https://github.com/사용자명/Life-Responsive-AI.git
+cd Life-Responsive-AI/server
+2. 의존성 설치
+bash
+코드 복사
+npm install
+3. MongoDB에 데이터 import
+bash
+코드 복사
+mongoimport --db crud_app --collection usage_data --type csv --headerline --file ../data/data.csv
+4. 서버 실행
+bash
+코드 복사
+node server.js
+서버 주소: http://localhost:5002
+
+프론트엔드: client/static 폴더의 HTML 파일 실행
