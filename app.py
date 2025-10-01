@@ -87,6 +87,7 @@ def signup():
         userbirth = request.form.get('userbirth')
         userid = request.form.get('userid')
         useraddress = request.form.get('useraddress')
+        email = request.form.get('email')
         db = get_db()
         error = None
 
@@ -99,17 +100,20 @@ def signup():
         elif not userbirth: error = 'userbirth is required.'
         elif not userid: error = 'userid is required.'
         elif not re.match("^[a-z]+$", userid): error = '아이디는 영어 소문자로만 생성 가능합니다.'
+        elif not email: error = 'email is required.'
         elif not useraddress: error = 'useraddress is required.'
 
         if error is None:  
             try:
-                # Ensure the username index is created before the first signup
+                # Ensure indexes are created before the first signup
                 db.users.create_index("username", unique=True)
+                db.users.create_index("email", unique=True)
                 db.users.insert_one({
                     "username": username,
                     "password": generate_password_hash(password, method='pbkdf2:sha256'),
                     "userbirth": userbirth,
                     "userid":userid,
+                    "email": email,
                     "useraddress":useraddress
                 })
                 flash('회원가입이 완료되었습니다. 로그인해주세요.', 'success') 
@@ -283,14 +287,51 @@ def notice_detail_page(notice_id):
 @app.route('/contact-list')
 def contact_list_page():
     """Renders the contact list page with data from MongoDB, including search and filtering."""
+    if not g.user:
+        flash('로그인 후 이용해주세요.', 'danger')
+        return redirect(url_for('login'))
+
     db = get_db()
     query = {}
 
-    # 검색 로직 (이름, 연락처)
+    search_type = request.args.get('search_type', 'all')
     search_query = request.args.get('search_query', '')
+    query = {}
+
     if search_query:
         regex_query = {'$regex': search_query, '$options': 'i'}
-        query['$or'] = [{'name': regex_query}, {'phone': regex_query}]
+        
+        # Specific field search
+        if search_type == 'name':
+            query['name'] = regex_query
+        elif search_type == 'address':
+            query['$or'] = [{'address': regex_query}, {'detailAddress': regex_query}]
+        elif search_type == 'phone':
+            query['phone'] = regex_query
+        elif search_type == 'guardian_name':
+            query['guardian.name'] = regex_query
+        elif search_type == 'guardian_phone':
+            query['guardian.phone'] = regex_query
+        elif search_type == 'notes':
+            query['notes'] = regex_query
+        # 'all' search
+        else: 
+            or_conditions = [
+                {'name': regex_query},
+                {'address': regex_query},
+                {'detailAddress': regex_query},
+                {'phone': regex_query},
+                {'guardian.name': regex_query},
+                {'guardian.phone': regex_query},
+                {'notes': regex_query},
+                {'birthdate': regex_query} # This handles partial matches like year
+            ]
+            # If user enters YYYYMMDD, add an exact match for the formatted date
+            if len(search_query) == 8 and search_query.isdigit():
+                formatted_bday = f"{search_query[:4]}-{search_query[4:6]}-{search_query[6:]}"
+                or_conditions.append({'birthdate': formatted_bday})
+            
+            query['$or'] = or_conditions
 
     contacts = list(db.contacts.find(query))
 
@@ -306,9 +347,36 @@ def add_contact():
         return redirect(url_for('login'))
 
     if request.method == 'POST':
+        birthdate = request.form.get('birthdate', '')
+        # Auto-format YYYYMMDD to YYYY-MM-DD
+        if len(birthdate) == 8 and birthdate.isdigit():
+            birthdate = f"{birthdate[:4]}-{birthdate[4:6]}-{birthdate[6:]}"
+        if birthdate:
+            try:
+                datetime.strptime(birthdate, '%Y-%m-%d')
+            except ValueError:
+                flash('생년월일 형식이 올바르지 않습니다. YYYY-MM-DD 형식으로 입력해주세요.', 'danger')
+                # Re-render the form with the data the user entered
+                contact_data = {
+                    'name': request.form.get('name'),
+                    'birthdate': birthdate,
+                    'postcode': request.form.get('postcode'),
+                    'address': request.form.get('address'),
+                    'detailAddress': request.form.get('detailAddress'),
+                    'phone': request.form.get('phone'),
+                    'status': request.form.get('status'),
+                    'guardian': {
+                        'name': request.form.get('guardian_name'),
+                        'relationship': request.form.get('guardian_relationship'),
+                        'phone': request.form.get('guardian_phone'),
+                    }
+                }
+                return render_template('contact_form.html', contact=contact_data)
+
         db = get_db()
         db.contacts.insert_one({
             'name': request.form['name'],
+            'birthdate': request.form.get('birthdate', ''),
             'postcode': request.form.get('postcode', ''),
             'address': request.form.get('address', ''),
             'detailAddress': request.form.get('detailAddress', ''),
@@ -340,8 +408,21 @@ def edit_contact(contact_id):
         abort(404)
 
     if request.method == 'POST':
+        birthdate = request.form.get('birthdate', '')
+        # Auto-format YYYYMMDD to YYYY-MM-DD
+        if len(birthdate) == 8 and birthdate.isdigit():
+            birthdate = f"{birthdate[:4]}-{birthdate[4:6]}-{birthdate[6:]}"
+
+        if birthdate:
+            try:
+                datetime.strptime(birthdate, '%Y-%m-%d')
+            except ValueError:
+                flash('생년월일 형식이 올바르지 않습니다. YYYY-MM-DD 형식으로 입력해주세요.', 'danger')
+                return render_template('contact_form.html', contact=contact)
+
         db.contacts.update_one({'_id': ObjectId(contact_id)}, {'$set': {
             'name': request.form['name'],
+            'birthdate': request.form.get('birthdate', ''),
             'postcode': request.form.get('postcode', ''),
             'address': request.form.get('address', ''),
             'detailAddress': request.form.get('detailAddress', ''),
@@ -393,6 +474,54 @@ def delete_contact(contact_id):
     else:
         flash('삭제에 실패했습니다.', 'danger')
     return redirect(url_for('contact_list_page'))
+
+# 아이디 찾기
+@app.route('/find-id', methods=['GET', 'POST'])
+def find_id():
+    if request.method == 'POST':
+        username = request.form.get('username')
+        userbirth = request.form.get('userbirth')
+
+        if not username or not userbirth:
+            flash('이름과 생년월일을 모두 입력해주세요.', 'danger')
+            return render_template('find_id.html')
+
+        db = get_db()
+        user = db.users.find_one({'username': username, 'userbirth': userbirth})
+
+        if user:
+            return render_template('find_id.html', found_userid=user['userid'])
+        else:
+            flash('일치하는 사용자 정보가 없습니다.', 'danger')
+            return redirect(url_for('find_id'))
+            
+    return render_template('find_id.html')
+
+
+# 비밀번호 찾기
+@app.route('/find-password', methods=['GET', 'POST'])
+def find_password():
+    if request.method == 'POST':
+        userid = request.form.get('userid')
+        email = request.form.get('email')
+
+        if not userid or not email:
+            flash('아이디와 이메일을 모두 입력해주세요.', 'danger')
+            return render_template('find_password.html')
+
+        db = get_db()
+        user = db.users.find_one({'userid': userid, 'email': email})
+
+        if user:
+            # In a real application, you would generate a reset token and send an email.
+            flash('일치하는 정보를 찾았습니다. 실제 시스템에서는 이메일로 비밀번호 재설정 링크가 전송됩니다.', 'success')
+            return redirect(url_for('login'))
+        else:
+            flash('일치하는 사용자 정보가 없습니다.', 'danger')
+            return redirect(url_for('find_password'))
+            
+    return render_template('find_password.html')
+
 
 if __name__ == '__main__':
     # The initdb command should be run manually once for setting up indexes.

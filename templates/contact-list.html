@@ -6,23 +6,34 @@
 
 {% block content %}
 <div class="contact-container">
-  <h1>어르신 연락망</h1>
+  <h1>보호자 연락망</h1>
   <div class="contact-filters">
     <form action="{{ url_for('contact_list_page') }}" method="get" class="filter-form">
       <div class="filter-group">
-        <label for="search_query">검색</label>
-        <div class="search-input-wrapper">
-          <input type="text" id="search_query" name="search_query" placeholder="성함 또는 연락처로 검색" value="{{ request.args.get('search_query', '') }}">
-          <button type="submit" class="search-icon-button">
-            <span class="material-symbols-outlined">search</span>
-          </button>
+        <label>검색 및 필터</label>
+        <div class="search-line">
+          <select name="search_type" id="search_type" class="search-dropdown">
+            <option value="all" {% if request.args.get('search_type', 'all') == 'all' %}selected{% endif %}>전체</option>
+            <option value="name" {% if request.args.get('search_type') == 'name' %}selected{% endif %}>성함</option>
+            <option value="address" {% if request.args.get('search_type') == 'address' %}selected{% endif %}>거주지</option>
+            <option value="phone" {% if request.args.get('search_type') == 'phone' %}selected{% endif %}>연락처</option>
+            <option value="guardian_name" {% if request.args.get('search_type') == 'guardian_name' %}selected{% endif %}>보호자이름</option>
+            <option value="guardian_phone" {% if request.args.get('search_type') == 'guardian_phone' %}selected{% endif %}>보호자연락처</option>
+            <option value="notes" {% if request.args.get('search_type') == 'notes' %}selected{% endif %}>특이사항</option>
+          </select>
+          <div class="search-input-wrapper">
+            <input type="text" id="search_query" name="search_query" placeholder="검색어를 입력하세요." value="{{ request.args.get('search_query', '') }}">
+            <button type="submit" class="search-icon-button">
+              <span class="material-symbols-outlined">search</span>
+            </button>
+          </div>
         </div>
       </div>
     </form>
   </div>
 
   <div class="add-button-container">
-    <a href="{{ url_for('add_contact') }}" class="btn-add">+ 어르신 등록</a>
+    <a href="{{ url_for('add_contact') }}" class="btn-add">+ 등록</a>
   </div>
 
   <table class="contact-table">
@@ -40,7 +51,12 @@
     <tbody>
       {% for contact in contacts %}
         <tr>
-          <td>{{ contact.name }}</td>
+          <td>
+            {{ contact.name }}
+            {% if contact.birthdate %}
+              <br><small>{{ contact.birthdate }}</small>
+            {% endif %}
+          </td>
           <td>{{ contact.address }} {{ contact.detailAddress }}</td>
           <td>{{ contact.phone }}</td>
           <td>
@@ -54,10 +70,18 @@
             <span class="status-badge status-{{ contact.status }}">{{ contact.status }}</span>
           </td>
           <td class="notes-cell">{{ contact.notes }}</td>
-          <td class="action-buttons">
-            <a href="tel:{{ contact.phone }}" class="btn-action">전화</a>
-            <button type="button" class="btn-action" onclick="openMemoModal('{{ contact._id }}', '{{ contact.notes|e }}')">메모</button>
-            <a href="{{ url_for('edit_contact', contact_id=contact._id) }}" class="btn-action">수정</a>
+          <td>
+            <div class="action-buttons">
+              <a href="tel:{{ contact.phone }}" class="btn-action">
+                <img src="{{ url_for('static', filename='images/call.png') }}" alt="전화" class="call-icon">
+              </a>
+              <button type="button" class="btn-action" onclick="openMemoModal('{{ contact._id }}', '{{ contact.notes|e }}')">
+                <img src="{{ url_for('static', filename='images/memo.png') }}" alt="메모" class="memo-icon">
+              </button>
+              <a href="{{ url_for('edit_contact', contact_id=contact._id) }}" class="btn-action">
+                <img src="{{ url_for('static', filename='images/edit.png') }}" alt="수정" class="edit-icon">
+              </a>
+            </div>
           </td>
         </tr>
       {% else %}

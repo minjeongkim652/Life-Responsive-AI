@@ -56,15 +56,15 @@
 
 .filter-form {
   display: flex;
-  align-items: center;
-  justify-content: space-between; /* Pushes filter and search to opposite ends */
   gap: 20px;
 }
 
 .filter-group {
   display: flex;
-  align-items: center;
-  gap: 10px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  width: 100%; /* Make filter group take full width */
 }
 
 .filter-group label {
@@ -74,25 +74,35 @@
   color: #495057;
 }
 
-.filter-group select,
-.search-input-wrapper input[type="text"] {
+.search-line {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+}
+
+.search-dropdown {
   border: 1px solid #ced4da;
   border-radius: 4px;
   padding: 8px 12px;
   font-size: 14px;
-}
-
-.filter-group select {
-  min-width: 150px;
+  min-width: 120px;
+  height: 37px; /* Match input height */
 }
 
 .search-input-wrapper {
   position: relative;
+  flex-grow: 1; /* Allow search bar to fill space */
 }
 
 .search-input-wrapper input[type="text"] {
-  width: 650px;
+  width: 100%; /* Make input fill its wrapper */
+  box-sizing: border-box; /* Add this to prevent overflow */
+  border: 1px solid #ced4da;
+  border-radius: 4px;
+  padding: 8px 12px;
   padding-right: 40px; /* Space for icon */
+  font-size: 14px;
 }
 
 .search-icon-button {
@@ -261,7 +271,7 @@
 }
 
 /* 버튼 공통 스타일 */
-.form-actions .btn-primary,
+/* .form-actions .btn-primary,
 .form-actions .btn-secondary,
 .form-actions .btn-danger {
     padding: 12px 24px;
@@ -272,6 +282,65 @@
     font-weight: bold;
     text-decoration: none;
     transition: all 0.2s ease-in-out;
+} */
+
+/* Status Badge Styles */
+.status-badge {
+    display: inline-block;
+    padding: 5px 12px;
+    font-size: 12px;
+    font-weight: bold;
+    border-radius: 12px;
+    color: #fff;
+    text-align: center;
+}
+
+.status-정상 {
+    background-color: #28a745; /* Green for 'Normal' */
+}
+
+.status-주의 {
+    background-color: #ffc107; /* Yellow for 'Caution' */
+    color: #212529;
+}
+
+.status-위급 {
+    background-color: #dc3545; /* Red for 'Urgent' */
+}
+
+/* Action Buttons in Table */
+.action-buttons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+}
+
+.btn-action {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 5px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: background-color 0.2s ease-in-out;
+}
+
+/* .btn-action:hover {
+    background-color: #e9ecef;
+} */
+
+.btn-action img {
+    width: 16px;  /* Set icon width */
+    height: 16px; /* Set icon height */
+}
+
+.memo-icon,
+.call-icon,
+.edit-icon {
+    height: auto; /* Let the .btn-action img style control it */
 }
 
 /* 주요 동작 버튼 (등록하기, 수정하기) */

@@ -5,25 +5,29 @@ body {
 }
 
 .nav-wrapper {
-    max-width: 1100px;
+    max-width: 1460px;
     margin: 0 auto;
     display: flex;
     justify-content: space-between;
     align-items: center;
+    height: 120px; /* 네비게이션 바의 높이 지정 */
 }
 
 .main-nav {
-    padding: 10px 20px;
+    padding: 0 20px;
     background-color: #ffffff;
-    border-bottom: 1px solid #dee2e6;
+    border-bottom: 1.5px solid #49535f;
 }
 
 .nav-logo{
-    padding-top: 20px;
-    font-size: 18;
+    font-size: 19px;
     font-weight: 600;
     color: #88A7C2;
     text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 14px;
 }
 
 .nav-logo img {
@@ -31,13 +35,36 @@ body {
     width: auto;
 }
 
+/* 메인 메뉴 스타일 */
+.nav-menu {
+    display: flex;
+    list-style: none;
+    margin: 66px 0px 0px 0px;
+    padding: 0;
+    gap: 37px;
+}
+
+.nav-menu a {
+    display: block;
+    padding: 10px 20px;
+    text-decoration: none;
+    color: #323232;
+    font-weight: 600;
+    font-size: 20px;
+    border-radius: 6px;
+}
+
+.nav-menu a:hover {
+    color: #7aafe0;
+    transition: color 0.2s ease;
+}
+
 /* 로그인, 회원가입, 알림 */
 .nav-links {
     display: flex;
     align-items: center;
     gap: 20px;
-    position: relative;
-    top: 40px;
+    margin-top: 28px;
 }
 
 .nav-links a,
@@ -47,8 +74,9 @@ body {
     font-weight: 500;
     display: flex;
     align-items: center;
-    font-size: 14px;
+    font-size: 15px;
 }
+
 
 .nav-links .material-symbols-outlined {
     font-size: 24px;
@@ -62,31 +90,6 @@ body {
     vertical-align: middle;
 }
 
-/* --- Secondary Nav Bar --- */
-.secondary-nav {
-    background-color: #ffffff;
-    border-bottom: 2px solid #E4E4E4;
-}
-
-.secondary-nav .nav-wrapper ul {
-    display: flex;
-    justify-content: center;
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    width: 100%;
-}
-
-.secondary-nav a {
-    display: block;
-    padding: 10px 30px;
-    margin-right: 20px;
-    text-decoration: none;
-    color: #343a40;
-    font-weight: 500;
-    font-size: 17px;
-}
-
 .content {
     max-width: 1200px;
     margin: 0px auto;
@@ -95,63 +98,176 @@ body {
 }
 
 .flash {
-    padding: 1em;
-    margin: 1em 0;
-    border: 1px solid #ccc;
-    background: #f0f0f0;
+    padding: 1rem;
+    margin: 1rem 2rem;
+    border-radius: 4px;
+    border: 1px solid transparent;
+    opacity: 1;
+    transition: opacity 0.6s ease-in-out;
+    position: fixed;
+    top: 80px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1000;
+    min-width: 300px;
+    text-align: center;
 }
-.flash.success { background: #9f9; }
-.flash.danger { background: #f99; }
+.flash.success {
+    color: #155724;
+    background-color: #d4edda;
+    border-color: #c3e6cb;
+}
+.flash.danger {
+    color: #721c24;
+    background-color: #f8d7da;
+    border-color: #f5c6cb;
+}
+.flash.info {
+    color: #0c5460;
+    background-color: #d1ecf1;
+    border-color: #bee5eb;
+}
 
-/* Main content layout */
-.main-container {
+/*
+=================================================================
+  Styles for New Index Page Layout
+=================================================================
+*/
+
+.index-wrapper {
     display: flex;
+    margin: 76px auto;
+    max-width: 1100px;
+    border-radius: 16px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+    border: 1px solid #cfcfcf;
+    overflow: hidden; /* 내부 요소가 둥근 모서리를 따르도록 함 */
+}
+
+.index-left {
+    flex: 1;
+    padding: 76px 40px;
+    background-color: #F8FAFC; /* 왼쪽 배경색 */
+    display: flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 60px;
-    padding: 50px 20px;
-    margin-top: 60px;
 }
 
-.main-image img {
-    padding-top: 20px;
-    max-width: 460px;
-    height: auto;
-    border-radius: 15px;
+.index-right {
+    flex: 1;
+    max-width: 400px;
+    padding: 76px 20px;
+    background-color: #FFFFFF; /* 오른쪽 배경색 */
+    border-left: 1px solid #cfcfcf; /* 중간 구분선 */
 }
 
 .main-text {
     text-align: center;
-    padding-bottom: 50px;
+    padding-bottom: 20px;
 }
 
 .app-name {
-    font-size: 36px;
+    font-size: 20px;
     color: #3C5E7B;
     font-weight: 600;
 }
 
 .main-text p {
-    font-size: 22px;
-    color: #242424;
+    font-size: 20px;
+    color: #3f3f3f;
     padding: 7px;
     font-weight: 400;
+    margin: 0;
 }
 
-.main-text p a {
-    text-decoration: underline;
-    text-underline-offset: 4px;
-    text-decoration-color: #3b3b3b;
+.main-image img {
+    max-width: 320px;
+    height: auto;
+    border-radius: 15px;
 }
 
-.main-text p a:visited {
-    color: #242424;
+/* 로그인 폼 스타일 */
+.login-form-container {
+    padding: 10px;
 }
 
-.main-text p a:hover {
-    color: #242424;
+.login-form-container h2 {
+    text-align: center;
+    margin-top: 10px;
+    margin-bottom: 62px;
+    color: #343a40;
+    font-size: 38px;
+    font-weight: 600;
+}
+
+.login-form-container .form-group {
+    margin-bottom: 10px;
+}
+
+.login-form-container label {
+    display: block;
+    margin-bottom: 0px;
     font-weight: 500;
+    color: #495057;
 }
+
+.login-form-container input[type="text"],
+.login-form-container input[type="password"] {
+    width: 100%;
+    padding: 16px;
+    border: 1px solid #ced4da;
+    border-radius: 6px;
+    box-sizing: border-box;
+    transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+}
+
+.login-form-container input:focus {
+    border-color: #80bdff;
+    outline: 0;
+    box-shadow: 0 0 0 0.2rem rgba(0,123,255,.25);
+}
+
+.btn-login {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    background-color: #80C5EE;
+    color: white;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 23px;
+    font-weight: bold;
+    margin-top: 14px;
+    transition: background-color 0.15s ease-in-out;
+}
+
+.btn-login:hover {
+    background-color: #76b5da;
+}
+
+.signup-link {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 14px;
+}
+
+.signup-link a {
+    color: #727272;
+    text-decoration: none;
+}
+
+.signup-link a:hover {
+    text-decoration: underline;
+}
+
+/* Style for checkbox labels in login form */
+.login-options label {
+    display: inline-block; /* Override general label style */
+    margin-bottom: 0;
+    font-weight: normal; /* Make it normal weight */
+}
+
 
 /* main.html */
 .main-content {
@@ -187,11 +303,6 @@ body {
   flex-direction: column;
   justify-content: center;
 }
-
-/* .status-box:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 8px 16px rgba(0,0,0,0.1);
-} */
 
 .status-box .box-title {
   display: block;

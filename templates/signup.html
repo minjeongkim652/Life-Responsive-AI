@@ -15,7 +15,7 @@
       <div class="input-group">
         <input type="text" name="userid" id="userid" required pattern="[a-z]+" title="아이디는 영어 소문자로만 생성 가능합니다.">
       </div>
-      <p id="userid-check-message"></p>
+      <p class="userid-check-message"></p>
     </div>
 
     <div class="form-group">
@@ -33,6 +33,11 @@
     <div class="form-group">
       <label for="username">이름</label>
       <input type="text" name="username" id="username" required>
+    </div>
+
+    <div class="form-group">
+      <label for="email">이메일</label>
+      <input type="email" name="email" id="email" required>
     </div>
 
     <div class="form-group">
@@ -126,7 +131,7 @@
     // User ID check on blur
     document.getElementById('userid').addEventListener('blur', function() {
         const useridInput = document.getElementById('userid');
-        const messageElement = document.getElementById('userid-check-message');
+        const messageElement = document.querySelector('.userid-check-message');
         const userid = useridInput.value;
         const useridRegex = /^[a-z]+$/;
 

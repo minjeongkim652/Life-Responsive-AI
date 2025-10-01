@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+
+{% block header %}
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/login.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="form-container">
+  <h1>아이디 찾기</h1>
+  <form method="post">
+    <div class="form-group">
+      <label for="username">이름</label>
+      <input type="text" name="username" id="username" required>
+    </div>
+    <div class="form-group">
+      <label for="userbirth">생년월일</label>
+      <input type="text" name="userbirth" id="userbirth" placeholder="YYYY-MM-DD" required>
+    </div>
+    <input type="submit" value="아이디 찾기">
+  </form>
+
+  {% if found_userid %}
+    <div class="result-container" style="margin-top: 20px; text-align: center;">
+      <p>회원님의 아이디는 <strong>{{ found_userid }}</strong> 입니다.</p>
+      <a href="{{ url_for('login') }}">로그인하기</a>
+    </div>
+  {% endif %}
+</div>
+{% endblock %}
