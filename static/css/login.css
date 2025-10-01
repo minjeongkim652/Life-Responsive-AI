@@ -86,3 +86,40 @@ input[type="submit"]:hover {
 .invalid {
     color: #dc3545;
 }
+
+
+/* main.html */
+.info-section {
+    margin-top: 40px;
+}
+.info-section h4 {
+    margin-bottom: 15px;
+}
+.info-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+}
+.info-table th, .info-table td {
+    border: 1px solid #e0e0e0;
+    padding: 10px 12px;
+    text-align: center;
+    vertical-align: middle;
+}
+.info-table th {
+    background-color: #f8f9fa;
+}
+.info-table tbody tr:hover {
+    background-color: #f1f1f1;
+}
+.tag {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 15px;
+    color: white;
+    font-weight: bold;
+    font-size: 0.85em;
+}
+.tag.danger { background-color: #dc3545; }
+.tag.warning { background-color: #ffc107; color: #333; }
+.tag.notice { background-color: #17a2b8; }
