@@ -523,6 +523,25 @@ def find_password():
     return render_template('find_password.html')
 
 
+# 계량기 페이지
+@app.route('/meter')
+def meter_page():
+    """Renders the meter page."""
+    if not g.user:
+        flash('로그인이 필요한 서비스입니다.', 'danger')
+        return redirect(url_for('login'))
+    return render_template('meter.html')
+
+# 이상 감지 페이지
+@app.route('/anomaly-detection')
+def anomaly_detection_page():
+    """Renders the anomaly detection page."""
+    if not g.user:
+        flash('로그인이 필요한 서비스입니다.', 'danger')
+        return redirect(url_for('login'))
+    return render_template('anomaly_detection.html')
+
+
 if __name__ == '__main__':
     # The initdb command should be run manually once for setting up indexes.
     # e.g., "flask --app app initdb"

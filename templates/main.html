@@ -6,20 +6,26 @@
 
 {% block content %}
 <div class="main-content">
-    <p>오늘은 <span class="today_date">{{ today_date }}</span> 입니다.</p>
+    <p>오늘은 <span class="today_date"> {{ today_date }} </span> 입니다.</p>
     <div class="status-boxes">
-         <div class="status-box">
-            <span class="box-title">전체 세대</span>
-            <span class="box-value">221</span>
-        </div>
-        <div class="status-box warning">
-            <span class="box-title">경고</span>
-            <span class="box-value">6</span>
-        </div>
-        <div class="status-box danger">
-            <span class="box-title">위험</span>
-            <span class="box-value">2</span>
-         </div>
+        <a href="{{ url_for('meter_page') }}" style="text-decoration: none;">
+             <div class="status-box">
+                <span class="box-title">전체 세대</span>
+                <span class="box-value">221</span>
+            </div>
+        </a>
+        <a href="{{ url_for('anomaly_detection_page') }}" style="text-decoration: none;">
+            <div class="status-box warning">
+                <span class="box-title">경고</span>
+                <span class="box-value">6</span>
+            </div>
+        </a>
+        <a href="{{ url_for('anomaly_detection_page') }}" style="text-decoration: none;">
+            <div class="status-box danger">
+                <span class="box-title">위험</span>
+                <span class="box-value">2</span>
+             </div>
+        </a>
     </div>
 
     <div class="info-section">

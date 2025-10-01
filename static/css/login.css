@@ -101,13 +101,13 @@ input[type="submit"]:hover {
     font-size: 0.9rem;
 }
 .info-table th, .info-table td {
-    border: 1px solid #e0e0e0;
+    border: 1px solid #c2c2c2;
     padding: 10px 12px;
     text-align: center;
     vertical-align: middle;
 }
 .info-table th {
-    background-color: #f8f9fa;
+    background-color: #ECF1F6;
 }
 .info-table tbody tr:hover {
     background-color: #f1f1f1;
@@ -123,3 +123,66 @@ input[type="submit"]:hover {
 .tag.danger { background-color: #dc3545; }
 .tag.warning { background-color: #ffc107; color: #333; }
 .tag.notice { background-color: #17a2b8; }
+
+.main-content {
+    text-align: center;
+    padding: 80px 20px;
+    font-size: 22px; /* Make text bigger */
+    color: #343a40;
+}
+
+.today_date {
+    font-size: 32px;
+    font-weight: 500;
+    color: black;
+}
+
+.status-boxes {
+  display: flex;
+  justify-content: center;
+  gap: 30px; /* Space between boxes */
+  margin-top: 40px; /* Space below the date */
+}
+
+.status-box {
+  background-color: #ffffff;
+  border: 1px solid #3ec095;
+  border-radius: 28px;
+  padding: 28px 38px;
+  text-align: center;
+  width: 100px; /* Give the boxes a fixed width */
+  height: 105px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  transition: background-color 0.2s ease-in-out;
+}
+
+.status-box:hover {
+  background-color: #f1f1f1; /* A slightly noticeable grey */
+}
+
+.status-box .box-title {
+  display: block;
+  font-size: 18px;
+  color: #343a40; /* A muted color for the title */
+  margin-bottom: 0px;
+}
+
+.status-box .box-value {
+  display: block;
+  font-size: 42px;
+  font-weight: 500;
+  color: #343a40;
+}
+
+/* Specific colors for warning and danger */
+.status-box.warning .box-title,
+.status-box.warning .box-value {
+  color: #FF8233; /* Yellow */
+}
+
+.status-box.danger .box-title,
+.status-box.danger .box-value {
+  color: #dc3545; /* Red */
+}
