@@ -71,6 +71,7 @@ Life-Responsive-AI/
 │   └── server.js
 └── data/                # CSV 데이터 (import용)
 
+
 ⚙️ 실행 방법
 1. 저장소 클론
 git clone https://github.com/사용자명/Life-Responsive-AI.git
