@@ -89,50 +89,15 @@ input[type="submit"]:hover {
 
 
 /* main.html */
-.info-section {
-    margin-top: 60px;
-}
-.info-section h4 {
-    margin-bottom: 15px;
-}
-.info-table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 0.9rem;
-}
-.info-table th, .info-table td {
-    border: 1px solid #c2c2c2;
-    padding: 10px 12px;
-    text-align: center;
-    vertical-align: middle;
-}
-.info-table th {
-    background-color: #ECF1F6;
-}
-.info-table tbody tr:hover {
-    background-color: #f1f1f1;
-}
-.tag {
-    display: inline-block;
-    padding: 4px 10px;
-    border-radius: 15px;
-    color: white;
-    font-weight: bold;
-    font-size: 0.85em;
-}
-.tag.danger { background-color: #dc3545; }
-.tag.warning { background-color: #ffc107; color: #333; }
-.tag.notice { background-color: #17a2b8; }
-
 .main-content {
     text-align: center;
-    padding: 80px 20px;
-    font-size: 22px; /* Make text bigger */
+    padding: 70px 20px;
+    font-size: 19px; /* Make text bigger */
     color: #343a40;
 }
 
 .today_date {
-    font-size: 32px;
+    font-size: 24px;
     font-weight: 500;
     color: black;
 }
@@ -140,15 +105,15 @@ input[type="submit"]:hover {
 .status-boxes {
   display: flex;
   justify-content: center;
-  gap: 30px; /* Space between boxes */
-  margin-top: 30px; /* Space below the date */
+  gap: 22px; /* Space between boxes */
+  margin-top: 0px; /* Space below the date */
 }
 
 .status-box {
   background-color: #ffffff;
   border: 1px solid #DEDEFF;
   border-radius: 28px;
-  padding: 28px 38px;
+  padding: 14px 24px;
   text-align: center;
   width: 100px; /* Give the boxes a fixed width */
   height: 105px;
@@ -164,14 +129,14 @@ input[type="submit"]:hover {
 
 .status-box .box-title {
   display: block;
-  font-size: 18px;
+  font-size: 16px;
   color: #0003B5;
   margin-bottom: -5px;
 }
 
 .status-box .box-value {
   display: block;
-  font-size: 42px;
+  font-size: 38px;
   font-weight: 500;
   color: #0003B5;
 }
@@ -198,3 +163,56 @@ input[type="submit"]:hover {
 .status-box.danger .box-value {
   color: #FF3636;
 }
+
+/* table section */
+.info-section {
+    margin-top: 100px;
+}
+.info-section h4 {
+    margin-bottom: 15px;
+}
+.info-table {
+    width: 70%;
+    margin: 0 auto;
+    border-collapse: separate; /* Changed */
+    border-spacing: 0;
+    font-size: 0.9rem;
+    border: 1px solid #D0D0D0;         /*테이블 선 색상*/
+    border-radius: 10px;
+    overflow: hidden; /* Add this back */
+}
+.info-table th, .info-table td {
+    padding: 6px 0px;
+    text-align: center;
+    vertical-align: middle;
+    border-top: 1px solid #D0D0D0;    /*테이블 선 색상*/
+    border-left: 1px solid #D0D0D0;   /*테이블 선 색상*/
+}
+.info-table th:first-child, .info-table td:first-child {
+    border-left: none;
+}
+.info-table tr:first-child th {
+    border-top: none;
+}
+
+.info-table th {
+    background-color: #ECF1F6;
+}
+
+.info-table td {
+    background-color: #ffffff;
+}
+/* .info-table tbody tr:hover {
+    background-color: #f1f1f1;
+} */
+.tag {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 15px;
+    color: white;
+    font-weight: bold;
+    font-size: 0.85em;
+}
+.tag.danger { background-color: #dc3545; }
+.tag.warning { background-color: #ffc107; color: #333; }
+.tag.notice { background-color: #17a2b8; }
