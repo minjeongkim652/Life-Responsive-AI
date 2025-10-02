@@ -10,18 +10,11 @@
 <body>
     <nav class="main-nav">
         <div class="nav-wrapper">
+        <div class="nav-top">
             <!-- 1. 로고 -->
             <a href="{{ url_for('index') }}" class="nav-logo">
-                <img src="{{ url_for('static', filename='images/logo.png') }}" alt="생활안심알리미 로고">생활안심알리미
+                <img src="{{ url_for('static', filename='images/logo-text.png') }}" alt="생활안심알리미 로고">
             </a>
-
-            <!-- 2. 메인 메뉴 -->
-            <ul class="nav-menu">
-                <li><a href="#">전기/수도 사용량 조회</a></li>
-                <li><a href="#">이상 감지</a></li>
-                <li><a href="{{ url_for('contact_list_page') }}">보호자 연락망</a></li>
-                <li><a href="{{ url_for('notice_page') }}">공지사항</a></li>
-            </ul>
 
             <!-- 3. 사용자 링크 -->
             <div class="nav-links">
@@ -43,6 +36,17 @@
                 {% endif %}
             </div>
         </div>
+        <div class="nav-bottom">
+            <!-- 2. 메인 메뉴 -->
+            <ul class="nav-menu">
+                <li><a href="{{ url_for('index') }}">대시보드</a></li>
+                <li><a href="#">전기/수도 사용량 조회</a></li>
+                <li><a href="#">이상 감지</a></li>
+                <li><a href="{{ url_for('contact_list_page') }}">보호자 연락망</a></li>
+                <li><a href="{{ url_for('notice_page') }}">공지사항</a></li>
+            </ul>
+        </div>
+    </div>
     </nav>
 
   <main class="content">

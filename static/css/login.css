@@ -90,7 +90,7 @@ input[type="submit"]:hover {
 
 /* main.html */
 .info-section {
-    margin-top: 40px;
+    margin-top: 60px;
 }
 .info-section h4 {
     margin-bottom: 15px;
@@ -141,12 +141,12 @@ input[type="submit"]:hover {
   display: flex;
   justify-content: center;
   gap: 30px; /* Space between boxes */
-  margin-top: 40px; /* Space below the date */
+  margin-top: 30px; /* Space below the date */
 }
 
 .status-box {
   background-color: #ffffff;
-  border: 1px solid #3ec095;
+  border: 1px solid #DEDEFF;
   border-radius: 28px;
   padding: 28px 38px;
   text-align: center;
@@ -159,30 +159,42 @@ input[type="submit"]:hover {
 }
 
 .status-box:hover {
-  background-color: #f1f1f1; /* A slightly noticeable grey */
+  background-color: #f0f1ff;
 }
 
 .status-box .box-title {
   display: block;
   font-size: 18px;
-  color: #343a40; /* A muted color for the title */
-  margin-bottom: 0px;
+  color: #0003B5;
+  margin-bottom: -5px;
 }
 
 .status-box .box-value {
   display: block;
   font-size: 42px;
   font-weight: 500;
-  color: #343a40;
+  color: #0003B5;
 }
 
 /* Specific colors for warning and danger */
+.status-box.warning {
+  border-color: #FFE0B4;
+}
+.status-box.warning:hover {
+    background-color: #fff6ea;
+}
 .status-box.warning .box-title,
 .status-box.warning .box-value {
-  color: #FF8233; /* Yellow */
+  color: #FF8233;
 }
 
+.status-box.danger {
+  border-color: #FFB1B1;
+}
+.status-box.danger:hover {
+    background-color: #ffeded;
+}
 .status-box.danger .box-title,
 .status-box.danger .box-value {
-  color: #dc3545; /* Red */
+  color: #FF3636;
 }
