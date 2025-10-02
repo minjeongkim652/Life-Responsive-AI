@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>사용량 조회 - 생활안심알리미</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/usage.css">
+</head>
+<body>
+  <main class="content">
+    <div class="usage-container">
+      <h1>사용량 조회</h1>
+      <form id="usage-filter-form" class="filter-form">
+        <div class="filter-group">
+          <label>구분</label>
+          <div class="radio-group">
+            <input type="radio" id="type-electric" name="type" value="전기" checked>
+            <label for="type-electric">전기</label>
+            <input type="radio" id="type-water" name="type" value="수도">
+            <label for="type-water">수도</label>
+          </div>
+        </div>
+        <div class="filter-group">
+          <label for="year-select">년도</label>
+          <select id="year-select" name="year"></select>
+        </div>
+        <div class="filter-group">
+          <label for="month-select">월</label>
+          <select id="month-select" name="month"></select>
+        </div>
+        <div class="filter-group">
+          <label for="dong-select">동</label>
+          <select id="dong-select" name="dong"></select>
+        </div>
+        <div class="filter-group">
+          <label for="ho-select">호</label>
+          <select id="ho-select" name="ho"></select>
+        </div>
+        <div class="filter-group">
+          <button type="submit" class="btn-primary">조회</button>
+        </div>
+      </form>
+
+      <div id="usage-results-container">
+        <p>조회할 조건을 선택하고 '조회' 버튼을 눌러주세요.</p>
+      </div>
+    </div>
+  </main>
+
+  <script src="/js/main.js"></script>
+  <script src="/js/usage.js"></script>
+</body>
+</html>
