@@ -1,0 +1,58 @@
+<!-- contact-list.html  -->
+<!DOCTYPE html>
+<html lang="ko">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+        <title>보호자 연락망 - 생활안심알리미</title>
+        <link rel="stylesheet" href="../static/css/style.css" />
+        <link rel="stylesheet" href="../static/css/contact.css" />
+        <link
+            rel="stylesheet"
+            href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0"
+        />
+    </head>
+    <body>
+        <nav class="main-nav"><!-- nav.js로 채워짐 --></nav>
+
+        <main class="content">
+            <div class="contact-container">
+                <h1>보호자 연락망</h1>
+                <div class="contact-filters">
+                    <form id="search-form" method="get" class="filter-form">
+                        <!-- ... search form ... -->
+                    </form>
+                </div>
+
+                <div class="add-button-container">
+                    <a href="contact_form.html" class="btn-add">+ 등록</a>
+                </div>
+
+                <table class="contact-table">
+                    <thead>
+                        <tr>
+                            <th>성함</th>
+                            <th>거주지</th>
+                            <th>연락처</th>
+                            <th>보호자</th>
+                            <th>상태</th>
+                            <th>특이사항</th>
+                            <th>작업</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- JS로 채워짐 -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- 메모 수정 모달 -->
+            <div id="memo-modal" class="modal-overlay" style="display: none">
+                <!-- ... modal content ... -->
+            </div>
+        </main>
+
+        <script src="../static/js/nav.js"></script>
+        <script src="../static/js/contact.js"></script>
+    </body>
+</html>

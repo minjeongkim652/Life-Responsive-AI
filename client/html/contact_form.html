@@ -1,0 +1,88 @@
+<!-- contact_from.html -->
+<!DOCTYPE html>
+<html lang="ko">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+        <title>어르신 등록 - 생활안심알리미</title>
+        <link rel="stylesheet" href="../static/css/style.css" />
+        <link rel="stylesheet" href="../static/css/contact.css" />
+        <script src="//t1.daumcdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js"></script>
+    </head>
+    <body>
+        <nav class="main-nav"><!-- nav.js로 채워짐 --></nav>
+
+        <main class="content">
+            <div class="form-container">
+                <h1 id="form-title">어르신 등록</h1>
+
+                <form id="contact-form">
+                    <div class="form-section">
+                        <h2>어르신 정보</h2>
+                        <div class="form-group">
+                            <label for="name">성함</label>
+                            <input type="text" id="name" name="name" required />
+                        </div>
+                        <div class="form-group">
+                            <label for="birthdate">생년월일</label>
+                            <input type="text" id="birthdate" name="birthdate" placeholder="YYYY-MM-DD" />
+                        </div>
+
+                        <div class="form-group">
+                            <label for="postcode">거주지</label>
+                            <div class="address-group">
+                                <input type="text" id="postcode" name="postcode" placeholder="우편번호" readonly />
+                                <button type="button" id="btn-address-search" class="btn-address-search">
+                                    주소 검색
+                                </button>
+                            </div>
+                            <input type="text" id="address" name="address" placeholder="주소" readonly />
+                            <input type="text" id="detailAddress" name="detailAddress" placeholder="상세주소" />
+                        </div>
+
+                        <div class="form-group">
+                            <label for="phone">연락처</label>
+                            <input type="tel" id="phone" name="phone" />
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h2>보호자 정보</h2>
+                        <div class="form-group">
+                            <label for="guardian_name">이름</label>
+                            <input type="text" id="guardian_name" name="guardian.name" />
+                        </div>
+                        <div class="form-group">
+                            <label for="guardian_relationship">관계</label>
+                            <input type="text" id="guardian_relationship" name="guardian.relationship" />
+                        </div>
+                        <div class="form-group">
+                            <label for="guardian_phone">연락처</label>
+                            <input type="tel" id="guardian_phone" name="guardian.phone" />
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h2>상태</h2>
+                        <div class="form-group">
+                            <label for="status">상태</label>
+                            <select id="status" name="status">
+                                <option value="정상" selected>정상</option>
+                                <option value="주의">주의</option>
+                                <option value="위험">위험</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" id="submit-button" class="btn-primary">등록하기</button>
+                        <a href="contact-list.html" class="btn-secondary">취소</a>
+                    </div>
+                </form>
+            </div>
+        </main>
+
+        <script src="../static/js/nav.js"></script>
+        <script src="../static/js/contact_form.js"></script>
+    </body>
+</html>
