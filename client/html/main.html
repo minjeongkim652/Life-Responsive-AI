@@ -1,0 +1,75 @@
+<!-- main.html -->
+<!DOCTYPE html>
+<html lang="ko">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+        <title>대시보드 - 생활안심알리미</title>
+        <link rel="stylesheet" href="../static/css/style.css" />
+        <link rel="stylesheet" href="../static/css/login.css" />
+    </head>
+    <body>
+        <nav class="main-nav"><!-- nav.js로 채워짐 --></nav>
+
+        <main class="content">
+            <div class="main-content">
+                <p>오늘은 <span id="today-date" class="today_date"></span> 입니다.</p>
+                <div class="status-boxes">
+                    <a href="usage.html" class="status-box-link">
+                        <div class="status-box">
+                            <span class="box-title">전체 세대</span>
+                            <span id="total-households" class="box-value">-</span>
+                        </div>
+                    </a>
+                    <a href="anomaly_detection.html?status=경고" class="status-box-link">
+                        <div class="status-box warning">
+                            <span class="box-title">경고</span>
+                            <span id="warning-count" class="box-value">-</span>
+                        </div>
+                    </a>
+                    <a href="anomaly_detection.html?status=위험" class="status-box-link">
+                        <div class="status-box danger">
+                            <span class="box-title">위험</span>
+                            <span id="danger-count" class="box-value">-</span>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="info-section">
+                    <h4>- 세대 모니터링 현황 -</h4>
+                    <table class="info-table">
+                        <thead>
+                            <tr>
+                                <th>등급</th>
+                                <th>발생일</th>
+                                <th>주택이름</th>
+                                <th>동</th>
+                                <th>호수</th>
+                                <th>정보</th>
+                            </tr>
+                        </thead>
+                        <tbody id="alerts-table-body">
+                            <!-- JS로 채워짐 -->
+                        </tbody>
+                    </table>
+
+                </div>
+            </div>
+        </main>
+
+        <!-- Chart Modal -->
+        <div id="chart-modal" class="modal">
+            <div class="modal-content">
+                <span class="close-button">&times;</span>
+                <h3 id="chart-title"></h3>
+                <div class="chart-wrapper">
+                    <canvas id="usage-chart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+        <script src="../static/js/nav.js"></script>
+        <script src="../static/js/main.js"></script>
+    </body>
+</html>

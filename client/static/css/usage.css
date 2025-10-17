@@ -1,0 +1,203 @@
+.usage-container h1 {
+    font-size: 26px;
+}
+
+.filter-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    align-items: flex-end;
+    background-color: #f9f9f9;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.filter-group {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+}
+
+.filter-group label {
+    margin-left: 8px;
+    font-weight: bold;
+    color: #333;
+}
+
+.filter-group select,
+.filter-group .btn-primary {
+    padding: 8px 12px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 1em;
+}
+
+.filter-group .btn-primary {
+    background-color: #7190c9;
+    color: white;
+    cursor: pointer;
+    border: none;
+    transition: background-color: 0.3s;
+}
+
+.filter-group .btn-primary:hover {
+    background-color: #5a7dbd;
+}
+
+.radio-group {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.radio-group input[type='radio'] {
+    display: none; /* Hide original radio button */
+}
+
+.radio-group label {
+    padding: 5px 15px;
+    border: 1px solid #ccc;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: background-color 0.3s, color 0.3s;
+    font-weight: normal;
+    margin-bottom: 0;
+}
+
+.radio-group input[type='radio']:checked + label {
+    background-color: #7190c9;
+    border-color: #7190c9;
+    color: white;
+}
+
+.table-scroll-container {
+    overflow-x: auto;
+    overflow-y: auto;
+    max-height: 650px; /* Adjust this value as needed */
+    width: 100%;
+}
+
+.usage-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    font-size: 0.9em;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.15);
+}
+
+.usage-table thead tr {
+    color: #ffffff;
+    text-align: left;
+}
+
+.usage-table th,
+.usage-table td {
+    padding: 12px 15px;
+    text-align: center;
+    white-space: nowrap; /* Prevent text wrapping */
+}
+
+.usage-table th {
+    background-color: #7190c9;
+}
+
+.usage-table thead {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.usage-table tbody tr {
+    border-bottom: 1px solid #dddddd;
+}
+
+.usage-table tbody tr:nth-of-type(even) {
+    background-color: #f3f3f3;
+}
+
+.usage-table tbody tr:last-of-type {
+    border-bottom: 2px solid #7190c9;
+}
+
+.usage-table tbody tr:hover {
+    background-color: #f1f1f1;
+}
+
+/* Electric Theme Overrides */
+.electric-theme .radio-group input[type='radio']:checked + label {
+    background-color: #ffc107;
+    border-color: #ffc107;
+    color: #212529;
+}
+
+.electric-theme .btn-primary {
+    background-color: #ffc107;
+    color: #212529;
+}
+
+.electric-theme .btn-primary:hover {
+    background-color: #e0a800;
+}
+
+.electric-theme .usage-table thead tr {
+    color: #212529;
+}
+
+.electric-theme .usage-table th {
+    background-color: #ffc107;
+}
+
+.electric-theme .usage-table tbody tr:last-of-type {
+    border-bottom-color: #ffc107;
+}
+
+#chart-container {
+    display: none; /* Initially hidden */
+    margin-top: 30px;
+    height: 50vh; /* 50% of the viewport height */
+}
+
+/* Modal Styles */
+.modal {
+    display: none; 
+    position: fixed; 
+    z-index: 1000; 
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto; 
+    background-color: rgba(0,0,0,0.6); 
+}
+
+.modal-content {
+    background-color: #fefefe;
+    margin: 10% auto; 
+    padding: 20px;
+    border: 1px solid #888;
+    width: 80%;
+    max-width: 900px;
+    border-radius: 8px;
+    position: relative;
+}
+
+.close-button {
+    color: #aaa;
+    position: absolute;
+    top: 10px;
+    right: 25px;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.close-button:hover,
+.close-button:focus {
+    color: black;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.chart-wrapper {
+    height: 60vh;
+}

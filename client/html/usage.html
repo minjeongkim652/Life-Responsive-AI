@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ko">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+        <title>사용량 조회 - 생활안심알리미</title>
+        <link rel="stylesheet" href="../static/css/style.css" />
+        <link rel="stylesheet" href="../static/css/usage.css" />
+    </head>
+    <body>
+        <nav class="main-nav"><!-- nav.js로 채워짐 --></nav>
+        <main class="content">
+            <div class="usage-container">
+                <h1>사용량 조회</h1>
+                <div class="filter-group" style="margin-bottom: 15px;">
+                    <div class="radio-group">
+                        <input type="radio" id="type-electric" name="type" value="전기" checked />
+                        <label for="type-electric">전기</label>
+                        <input type="radio" id="type-water" name="type" value="수도" />
+                        <label for="type-water">수도</label>
+                    </div>
+                </div>
+                <form id="usage-filter-form" class="filter-form">
+                    <div class="filter-group">
+                        <select id="year-select" name="year"></select>
+                        <label for="year-select">년</label>
+                    </div>
+                    <div class="filter-group">
+                        <select id="month-select" name="month"></select>
+                        <label for="month-select">월</label>
+                    </div>
+                    <div class="filter-group">
+                        <select id="dong-select" name="dong"></select>
+                        <label for="dong-select">동</label>
+                    </div>
+                    <div class="filter-group">
+                        <select id="ho-select" name="ho"></select>
+                        <label for="ho-select">호</label>
+                    </div>
+                    <div class="filter-group">
+                        <button type="submit" class="btn-primary">조회</button>
+                    </div>
+                </form>
+
+                <div id="usage-results-container">
+                    <p>조회할 조건을 선택하고 '조회' 버튼을 눌러주세요.</p>
+                </div>
+
+                <!-- Chart Modal -->
+                <div id="chart-modal" class="modal">
+                    <div class="modal-content">
+                        <span class="close-button">&times;</span>
+                        <h3 id="chart-title"></h3>
+                        <div class="chart-wrapper">
+                            <canvas id="usage-chart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+        <script src="../static/js/nav.js"></script>
+        <script src="../static/js/usage.js"></script>
+    </body>
+</html>

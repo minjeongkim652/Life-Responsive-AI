@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <title>이상 감지 </title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <!-- ✅ 공통 스타일 및 페이지 전용 스타일 연결 -->
+  <link rel="stylesheet" href="../static/css/style.css" />
+  <link rel="stylesheet" href="../static/css/anomaly_detection.css" />
+</head>
+<body>
+  <nav class="main-nav"><!-- nav.js로 채워짐 --></nav>
+
+  <main class="content">
+    <div class="container">
+            <div class="header">
+              <div class="title">
+                <span class="dot"></span>
+                이상 감지 
+              </div>
+            </div>
+      
+            <div class="panel">
+              <div class="meta">
+                <span id="timeMeta" class="chip">업데이트: -</span>
+              </div>
+      
+              <div id="tableWrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>동</th>
+                      <th>호수</th>
+                      <th>예측값</th>
+                      <th>실제값</th>
+                      <th>차이</th>
+                      <th>상태</th>
+                    </tr>
+                  </thead>
+                  <tbody id="tbody">
+                    <tr><td class="empty" colspan="6">불러오는 중…</td></tr>
+                  </tbody>
+                </table>
+              </div>
+      
+              <div class="footer">
+                <span>🚨 위험: 사용량 대비 +30% 초과 / ⚠️ 경고: -30% 이하 감소 / ✅ 정상: 그 외</span>
+              </div>
+            </div>
+          </div>
+        </main>
+      
+        <script src="../static/js/nav.js"></script>
+        <script>
+          const API = "http://127.0.0.1:5002/api/predictions/today";
+          const $tbody = document.getElementById("tbody");
+          const $time = document.getElementById("timeMeta");
+      
+          let raw = [];
+      
+          function fmt(n) {
+            if (n === null || n === undefined || n === "") return "-";
+            const num = Number(n);
+            return Number.isFinite(num) ? num.toLocaleString() : n;
+          }
+      
+          function render(data) {
+            if (!data.length) {
+              $tbody.innerHTML = `<tr><td class="empty" colspan="6">데이터가 없습니다.</td></tr>`;
+              return;
+            }
+      
+            const rows = data.map(r => {
+              const statusText = r["상태"] ?? "-";
+              let statusClass = "ok";
+              if (statusText.includes("위험")) statusClass = "danger";
+              else if (statusText.includes("경고")) statusClass = "warn";
+      
+              return `
+                <tr>
+                  <td data-label="동">${r["동"] ?? "-"}</td>
+                  <td data-label="호수">${r["호"] ?? "-"}</td>
+                  <td data-label="예측값">${fmt(r["예측값"])}</td>
+                  <td data-label="실제값">${fmt(r["실제값"])}</td>
+                  <td data-label="차이">${fmt(r["차이"])}</td>
+                  <td data-label="상태"><span class="status ${statusClass}">${statusText}</span></td>
+                </tr>
+              `;
+            }).join("");
+      
+            $tbody.innerHTML = rows;
+          }
+      
+              async function load() {
+                try {
+                  const urlParams = new URLSearchParams(window.location.search);
+                  const statusFilter = urlParams.get('status');
+          
+                  const res = await fetch(API);
+                  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                  const data = await res.json();
+                  raw = Array.isArray(data) ? data : [];
+          
+                          let dataToRender = raw;
+                          if (statusFilter) {
+                              dataToRender = raw.filter(r => r.상태 && r.상태.includes(statusFilter));
+                          }          
+                  // 데이터를 동, 호수 기준으로 정렬
+                  dataToRender.sort((a, b) => {
+                    const dongA = parseInt(a.동, 10);
+                    const dongB = parseInt(b.동, 10);
+                    if (dongA !== dongB) {
+                      return dongA - dongB;
+                    }
+                    const hoA = parseInt(a.호, 10);
+                    const hoB = parseInt(b.호, 10);
+                    return hoA - hoB;
+                  });
+          
+                  render(dataToRender);
+                  const now = new Date();
+                  $time.textContent = `업데이트: ${now.toLocaleString()}`;
+                } catch (e) {
+                  console.error(e);
+                  $tbody.innerHTML = `<tr><td class="empty" colspan="6">불러오기 실패: ${e.message}</td></tr>`;
+                }
+              }      
+          load();
+        </script>
+      </body>
+      </html>
+      

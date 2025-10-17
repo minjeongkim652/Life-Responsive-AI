@@ -1,0 +1,87 @@
+<!-- contact-list.html  -->
+<!DOCTYPE html>
+<html lang="ko">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+        <title>보호자 연락망 - 생활안심알리미</title>
+        <link rel="stylesheet" href="../static/css/style.css" />
+        <link rel="stylesheet" href="../static/css/contact.css" />
+        <link
+            rel="stylesheet"
+            href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0"
+        />
+    </head>
+    <body>
+        <nav class="main-nav"><!-- nav.js로 채워짐 --></nav>
+
+        <main class="content">
+            <div class="contact-container">
+                <h1>보호자 연락망</h1>
+                <div class="contact-filters">
+                    <h4 class="filter-title">필터</h4>
+                    <form id="search-form" method="get" class="filter-form">
+                        <div class="filter-group">
+                            <select name="search_type">
+                                <option value="all">전체</option>
+                                <option value="name">성함</option>
+                                <option value="address">주소</option>
+                                <option value="phone">연락처</option>
+                                <option value="guardian_name">보호자 성함</option>
+                                <option value="notes">특이사항</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <input type="search" name="search_query" placeholder="검색어를 입력하세요...">
+                        </div>
+                        <div class="filter-group">
+                            <button type="submit" class="btn-primary">검색</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="add-button-container">
+                    <a href="contact_form.html" class="btn-add">+ 등록</a>
+                </div>
+
+                <table class="contact-table">
+                    <thead>
+                        <tr>
+                            <th>성함</th>
+                            <th>거주지</th>
+                            <th>연락처</th>
+                            <th>보호자</th>
+                            <th>상태</th>
+                            <th>특이사항</th>
+                            <th>작업</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- JS로 채워짐 -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- 메모 수정 모달 -->
+            <div id="memo-modal" class="modal-overlay" style="display: none">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h2 class="modal-title">특이사항 메모</h2>
+                        <button type="button" class="modal-close" title="닫기">&times;</button>
+                    </div>
+                    <div class="modal-body">
+                        <form id="memo-form">
+                            <textarea id="memo-text" name="notes" rows="10" placeholder="특이사항을 입력하세요..."></textarea>
+                        </form>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="submit" form="memo-form" class="btn-save">저장</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <script src="../static/js/nav.js"></script>
+        <script src="../static/js/contact.js"></script>
+    </body>
+</html>
