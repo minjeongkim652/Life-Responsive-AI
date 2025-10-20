@@ -6,6 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <!-- ✅ 공통 스타일 및 페이지 전용 스타일 연결 -->
   <link rel="stylesheet" href="../static/css/style.css" />
+  <link rel="stylesheet" href="../static/css/usage.css" />
   <link rel="stylesheet" href="../static/css/anomaly_detection.css" />
 </head>
 <body>
@@ -48,36 +49,48 @@
               </div>
             </div>
           </div>
-        </main>
-      
-        <script src="../static/js/nav.js"></script>
-        <script>
-          const API = "http://127.0.0.1:5002/api/predictions/today";
-          const $tbody = document.getElementById("tbody");
-          const $time = document.getElementById("timeMeta");
-      
-          let raw = [];
-      
-          function fmt(n) {
-            if (n === null || n === undefined || n === "") return "-";
-            const num = Number(n);
-            return Number.isFinite(num) ? num.toLocaleString() : n;
-          }
-      
-          function render(data) {
-            if (!data.length) {
-              $tbody.innerHTML = `<tr><td class="empty" colspan="6">데이터가 없습니다.</td></tr>`;
-              return;
-            }
-      
-            const rows = data.map(r => {
-              const statusText = r["상태"] ?? "-";
-              let statusClass = "ok";
-              if (statusText.includes("위험")) statusClass = "danger";
-              else if (statusText.includes("경고")) statusClass = "warn";
-      
-              return `
-                <tr>
+</main>
+
+    <!-- Chart Modal (추가) -->
+    <div id="chart-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-button">&times;</span>
+            <h3 id="chart-title"></h3>
+            <div class="chart-wrapper">
+                <canvas id="prediction-chart"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="../static/js/nav.js"></script>
+    <script>
+      const API = "http://127.0.0.1:5002/api/predictions/today";
+      const $tbody = document.getElementById("tbody");
+      const $time = document.getElementById("timeMeta");
+
+      let raw = [];
+
+      function fmt(n) {
+        if (n === null || n === undefined || n === "") return "-";
+        const num = Number(n);
+        return Number.isFinite(num) ? num.toLocaleString() : n;
+      }
+
+      function render(data) {
+        if (!data.length) {
+          $tbody.innerHTML = `<tr><td class="empty" colspan="6">데이터가 없습니다.</td></tr>`;
+          return;
+        }
+
+        const rows = data.map(r => {
+          const statusText = r["상태"] ?? "-";
+          let statusClass = "ok";
+          if (statusText.includes("위험")) statusClass = "danger";
+          else if (statusText.includes("경고")) statusClass = "warn";
+
+          return `
+                <tr data-dong="${r['동']}" data-ho="${r['호']}">
                   <td data-label="동">${r["동"] ?? "-"}</td>
                   <td data-label="호수">${r["호"] ?? "-"}</td>
                   <td data-label="예측값">${fmt(r["예측값"])}</td>
@@ -86,47 +99,153 @@
                   <td data-label="상태"><span class="status ${statusClass}">${statusText}</span></td>
                 </tr>
               `;
-            }).join("");
+        }).join("");
+
+        $tbody.innerHTML = rows;
+      }
+
+          async function load() {
+            try {
+              const urlParams = new URLSearchParams(window.location.search);
+              const statusFilter = urlParams.get('status');
+
+              const res = await fetch(API);
+              if (!res.ok) throw new Error(`HTTP ${res.status}`);
+              const data = await res.json();
+              raw = Array.isArray(data) ? data : [];
+
+                      let dataToRender = raw;
+                      if (statusFilter) {
+                          dataToRender = raw.filter(r => r.상태 && r.상태.includes(statusFilter));
+                      }          
+              // 데이터를 상태 > 동 > 호수 기준으로 정렬
+              dataToRender.sort((a, b) => {
+                const statusA = a.상태 || "";
+                const statusB = b.상태 || "";
       
-            $tbody.innerHTML = rows;
-          }
+                // 상태에 따른 우선순위 부여 (위험: 0, 경고: 1, 그 외: 2)
+                const orderA = statusA.includes("위험") ? 0 : (statusA.includes("경고") ? 1 : 2);
+                const orderB = statusB.includes("위험") ? 0 : (statusB.includes("경고") ? 1 : 2);
       
-              async function load() {
-                try {
-                  const urlParams = new URLSearchParams(window.location.search);
-                  const statusFilter = urlParams.get('status');
-          
-                  const res = await fetch(API);
-                  if (!res.ok) throw new Error(`HTTP ${res.status}`);
-                  const data = await res.json();
-                  raw = Array.isArray(data) ? data : [];
-          
-                          let dataToRender = raw;
-                          if (statusFilter) {
-                              dataToRender = raw.filter(r => r.상태 && r.상태.includes(statusFilter));
-                          }          
-                  // 데이터를 동, 호수 기준으로 정렬
-                  dataToRender.sort((a, b) => {
-                    const dongA = parseInt(a.동, 10);
-                    const dongB = parseInt(b.동, 10);
-                    if (dongA !== dongB) {
-                      return dongA - dongB;
-                    }
-                    const hoA = parseInt(a.호, 10);
-                    const hoB = parseInt(b.호, 10);
-                    return hoA - hoB;
-                  });
-          
-                  render(dataToRender);
-                  const now = new Date();
-                  $time.textContent = `업데이트: ${now.toLocaleString()}`;
-                } catch (e) {
-                  console.error(e);
-                  $tbody.innerHTML = `<tr><td class="empty" colspan="6">불러오기 실패: ${e.message}</td></tr>`;
+                // 1. 상태 우선순위로 정렬
+                if (orderA !== orderB) {
+                  return orderA - orderB;
                 }
-              }      
-          load();
-        </script>
-      </body>
-      </html>
       
+                // 2. 상태가 같으면 동, 호수 기준으로 정렬
+                const dongA = parseInt(a.동, 10);
+                const dongB = parseInt(b.동, 10);
+                if (dongA !== dongB) {
+                  return dongA - dongB;
+                }
+                const hoA = parseInt(a.호, 10);
+                const hoB = parseInt(b.호, 10);
+                return hoA - hoB;
+              });
+
+              render(dataToRender);
+              const now = new Date();
+              $time.textContent = `업데이트: ${now.toLocaleString()}`;
+            } catch (e) {
+              console.error(e);
+              $tbody.innerHTML = `<tr><td class="empty" colspan="6">불러오기 실패: ${e.message}</td></tr>`;
+            }
+          }      
+      load();
+    </script>
+
+    <script>
+    // ==============================================
+    // 🔹 모달 및 차트 로직 (추가)
+    // ==============================================
+    const modal = document.getElementById('chart-modal');
+    const chartTitle = document.getElementById('chart-title');
+    const closeButton = modal.querySelector('.close-button');
+    let predictionChart = null; // 차트 인스턴스를 저장할 변수
+
+    // 모달 닫기 이벤트
+    closeButton.onclick = () => { modal.style.display = 'none'; };
+    window.onclick = (event) => {
+      if (event.target == modal) {
+        modal.style.display = 'none';
+      }
+    };
+
+    // 차트를 그리는 함수
+    function drawPredictionChart(data, dong, ho) {
+      if (predictionChart) {
+        predictionChart.destroy(); // 기존 차트가 있으면 제거
+      }
+      const canvas = document.getElementById('prediction-chart');
+      chartTitle.textContent = `${dong}동 ${ho}호 예측-실제 사용량 비교`;
+
+      const labels = data.map(d => d.날짜);
+      const actualData = data.map(d => d.실제값);
+      const predictedData = data.map(d => d.예측값);
+
+      predictionChart = new Chart(canvas, {
+        type: 'line',
+        data: {
+          labels: labels,
+          datasets: [
+            {
+              label: '실제 사용량',
+              data: actualData,
+              borderColor: '#4BC0C0',
+              backgroundColor: 'rgba(75, 192, 192, 0.1)',
+              fill: true,
+              tension: 0.1
+            },
+            {
+              label: '예측 사용량',
+              data: predictedData,
+              borderColor: '#FF6384',
+              backgroundColor: 'rgba(255, 99, 132, 0.1)',
+              fill: true,
+              tension: 0.1
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: { y: { beginAtZero: true } }
+        }
+      });
+    }
+
+    // 테이블 행 더블클릭 이벤트 리스너
+    $tbody.addEventListener('dblclick', async (e) => {
+      const row = e.target.closest('tr');
+      if (!row || !row.dataset.dong || !row.dataset.ho) return;
+
+      const { dong, ho } = row.dataset;
+      
+      try {
+        chartTitle.textContent = `${dong}동 ${ho}호 데이터를 불러오는 중...`;
+        modal.style.display = 'block';
+
+        const res = await fetch(`/api/predictions/history/${dong}/${ho}`);
+        if (!res.ok) {
+          const errData = await res.json();
+          throw new Error(errData.message || `HTTP ${res.status}`);
+        }
+        const historyData = await res.json();
+
+        if (!historyData || historyData.length === 0) {
+            chartTitle.textContent = `그래프를 표시할 데이터가 없습니다.`;
+            if (predictionChart) predictionChart.destroy();
+            return;
+        }
+
+        drawPredictionChart(historyData, dong, ho);
+
+      } catch (err) {
+        console.error('Error fetching history data:', err);
+        chartTitle.textContent = `오류: ${err.message}`;
+        if (predictionChart) predictionChart.destroy();
+      }
+    });
+    </script>
+  </body>
+  </html>

@@ -58,6 +58,22 @@ def evaluate_model(base_name):
     accuracy = max(0, 100 - mape)
 
     print(f"✅ {base_name} | MAE: {mae:.2f} | MAPE: {mape:.2f}% | 정확도: {accuracy:.2f}%")
+
+    # ==============================================
+    # 🔹 예측 기록 저장 (추가된 부분)
+    # ==============================================
+    history_df = pd.DataFrame({
+        '날짜': df['날짜'].iloc[lookback:],
+        '실제값': trues,
+        '예측값': preds
+    })
+    
+    history_dir = os.path.join(BASE_DIR, "data", "results", "history")
+    os.makedirs(history_dir, exist_ok=True)
+    history_save_path = os.path.join(history_dir, f"{base_name}_history.csv")
+    history_df.to_csv(history_save_path, index=False, encoding="utf-8-sig")
+    print(f"💾 {base_name} 예측 기록 저장 완료")
+
     return {"세대": base_name, "MAE": mae, "MAPE": mape, "정확도": accuracy}
 
 

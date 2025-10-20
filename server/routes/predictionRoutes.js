@@ -52,4 +52,31 @@ router.get("/today", (req, res) => {
   }
 });
 
+// ✅ 특정 세대의 과거 예측 기록 조회 API (추가)
+router.get("/history/:dong/:ho", (req, res) => {
+  try {
+    const { dong, ho } = req.params;
+    // 현재는 전기만 지원하므로 "electricity"를 고정값으로 사용합니다.
+    const baseName = `${dong}_${ho}_electricity_history.csv`;
+    const filePath = path.join(__dirname, "../../ai/data/results/history", baseName);
+
+    if (!fs.existsSync(filePath)) {
+      return res.status(404).json({ message: "해당 세대의 과거 예측 기록을 찾을 수 없습니다." });
+    }
+
+    const results = [];
+    fs.createReadStream(filePath)
+      .pipe(csv())
+      .on("data", (data) => results.push(data))
+      .on("end", () => {
+        res.json(results);
+      });
+
+  } catch (e) {
+    console.error("❌ 과거 예측 기록 조회 오류:", e);
+    res.status(500).json({ message: "서버 오류" });
+  }
+});
+
 module.exports = router;
+

@@ -14,6 +14,6 @@ router.get('/stats', dashboardController.getDashboardStats);
 
 
 // GET /api/dashboard/simulate-daily-data
-router.get('/simulate-daily-data', dashboardController.simulateDailyData);
+// router.get('/simulate-daily-data', dashboardController.simulateDailyData);
 
 module.exports = router;

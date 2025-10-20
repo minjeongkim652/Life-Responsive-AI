@@ -22,7 +22,7 @@ const getUsageData = async (req, res) => {
 
     console.log("👉 실행 쿼리:", query);
 
-    const usageData = await Usage.find(query).sort({ 검침연월: 1 });
+    const usageData = await Usage.find(query).sort({ "동": 1, "호": 1 });
 
     if (usageData.length === 0) {
       return res.json({ message: "조회된 데이터가 없습니다.", data: [] });
@@ -39,7 +39,8 @@ const getUsageData = async (req, res) => {
           dailyUsage: {},
         };
       }
-      const day = new Date(item.검침연월).getDate();
+      const day = item.일자 || new Date(item.검침연월).getDate();
+
       acc[key].dailyUsage[day] = item.사용량 || 0;
       return acc;
     }, {});
