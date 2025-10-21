@@ -25,8 +25,6 @@ document.addEventListener('DOMContentLoaded', () => {
         const data = {
             name: formData.get('name'),
             birthdate: formData.get('birthdate'),
-            postcode: formData.get('postcode'),
-            address: formData.get('address'),
             detailAddress: formData.get('detailAddress'),
             phone: formData.get('phone'),
             status: formData.get('status'),
@@ -60,9 +58,6 @@ document.addEventListener('DOMContentLoaded', () => {
             alert('저장 중 오류가 발생했습니다.');
         }
     });
-
-    // --- 주소 검색 버튼 --- //
-    document.getElementById('btn-address-search').addEventListener('click', execDaumPostcode);
 });
 
 // 수정 모드일 때 기존 연락처 정보 불러오기
@@ -78,8 +73,6 @@ async function loadContactForEdit(id) {
         // 폼에 데이터 채우기
         document.getElementById('name').value = contact.name || '';
         document.getElementById('birthdate').value = contact.birthdate || '';
-        document.getElementById('postcode').value = contact.postcode || '';
-        document.getElementById('address').value = contact.address || '';
         document.getElementById('detailAddress').value = contact.detailAddress || '';
         document.getElementById('phone').value = contact.phone || '';
         document.getElementById('status').value = contact.status || '정상';
@@ -94,15 +87,4 @@ async function loadContactForEdit(id) {
         alert('연락처 정보를 불러오는 데 실패했습니다.');
         window.location.href = 'contact-list.html';
     }
-}
-
-// 다음 주소 검색 API
-function execDaumPostcode() {
-    new daum.Postcode({
-        oncomplete: function(data) {
-            document.getElementById('postcode').value = data.zonecode;
-            document.getElementById("address").value = data.userSelectedType === 'R' ? data.roadAddress : data.jibunAddress;
-            document.getElementById("detailAddress").focus();
-        }
-    }).open();
 }

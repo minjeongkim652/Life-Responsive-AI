@@ -22,7 +22,7 @@ async function loadNotices() {
     const data = await response.json();
 
     if (response.ok) {
-        renderNotices(data.notices);
+        renderNotices(data.notices, data.total, data.current_page);
         renderPagination(data.current_page, data.total_pages, params);
         updateControls(data.total, params);
     } else {
@@ -34,24 +34,38 @@ async function loadNotices() {
     }
 }
 
-function renderNotices(notices) {
+function renderNotices(notices, total, currentPage) {
     const tbody = document.querySelector('.notice-table tbody');
     tbody.innerHTML = ''; // 기존 내용 삭제
     if (notices.length === 0) {
         tbody.innerHTML = '<tr><td colspan="4">공지사항이 없습니다.</td></tr>';
         return;
     }
-    notices.forEach(notice => {
+    const itemsPerPage = 10; // From controller
+    notices.forEach((notice, index) => {
         const tr = document.createElement('tr');
+        tr.dataset.id = notice.id; // 행에 데이터 ID 추가
+        tr.classList.add('clickable-row'); // 클릭 가능한 행 스타일을 위한 클래스 추가
+
+        const noticeNumber = total - ((currentPage - 1) * itemsPerPage + index);
+
         // Format date to YYYY-MM-DD
         const formattedDate = new Date(notice.date).toISOString().split('T')[0];
         tr.innerHTML = `
-            <td>${notice.id}</td>
-            <td class="notice-title"><a href="notice_detail.html?id=${notice.id}">${notice.title}</a></td>
+            <td>${noticeNumber}</td>
+            <td class="notice-title">${notice.title}</td>
             <td>${notice.author}</td>
             <td>${formattedDate}</td>
         `;
         tbody.appendChild(tr);
+    });
+
+    // 테이블 바디에 이벤트 리스너 추가 (이벤트 위임)
+    tbody.addEventListener('click', (event) => {
+        const row = event.target.closest('tr');
+        if (row && row.dataset.id) {
+            window.location.href = `notice_detail.html?id=${row.dataset.id}`;
+        }
     });
 }
 

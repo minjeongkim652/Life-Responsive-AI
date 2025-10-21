@@ -36,16 +36,7 @@ function renderContacts(contacts) {
         return;
     }
     contacts.forEach(contact => {
-        const address = contact.address || {};
-        const fullAddress = [
-            address.province,
-            address.city,
-            address.street,
-            address.buildingNumber,
-            address.apartmentName,
-            address.dong,
-            address.ho
-        ].filter(Boolean).join(' '); // null이나 undefined가 아닌 값만 합침
+        const fullAddress = contact.detailAddress || '';
 
         const guardian = contact.guardian || {};
         const tr = document.createElement('tr');

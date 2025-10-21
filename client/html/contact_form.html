@@ -7,7 +7,6 @@
         <title>어르신 등록 - 생활안심알리미</title>
         <link rel="stylesheet" href="../static/css/style.css" />
         <link rel="stylesheet" href="../static/css/contact.css" />
-        <script src="//t1.daumcdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js"></script>
     </head>
     <body>
         <nav class="main-nav"><!-- nav.js로 채워짐 --></nav>
@@ -29,15 +28,8 @@
                         </div>
 
                         <div class="form-group">
-                            <label for="postcode">거주지</label>
-                            <div class="address-group">
-                                <input type="text" id="postcode" name="postcode" placeholder="우편번호" readonly />
-                                <button type="button" id="btn-address-search" class="btn-address-search">
-                                    주소 검색
-                                </button>
-                            </div>
-                            <input type="text" id="address" name="address" placeholder="주소" readonly />
-                            <input type="text" id="detailAddress" name="detailAddress" placeholder="상세주소" />
+                            <label for="detailAddress">동, 호</label>
+                            <input type="text" id="detailAddress" name="detailAddress" placeholder="예) 101동 101호" />
                         </div>
 
                         <div class="form-group">

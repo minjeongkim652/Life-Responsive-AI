@@ -4,8 +4,6 @@ const ContactSchema = new mongoose.Schema(
   {
     name: { type: String, required: true },
     birthdate: { type: String },
-    postcode: { type: String },
-    address: { type: String },
     detailAddress: { type: String },
     phone: { type: String },
     status: { type: String, enum: ['정상', '주의', '위험'], default: '정상' },
