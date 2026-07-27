@@ -41,23 +41,23 @@
 
 ---
 
-## 📂 프로젝트 구조  
-Life-Responsive-AI/
-├── client/ # 프론트엔드 (HTML, CSS, JS)
-│ ├── static/
-│ │ ├── css/
-│ │ ├── js/
-│ │ └── images/
-│ └── *.html
-├── server/ # 백엔드 (Node.js, Express)
-│ ├── controllers/ # 비즈니스 로직
-│ ├── routes/ # API 라우트
-│ ├── db/ # MongoDB 연결 모듈
-│ └── server.js
-└── data/ # CSV 데이터 (import용)
+## 📁 Project Structure
 
-yaml
-코드 복사
+```text
+Life-Responsive-AI/
+├── client/                 # 프론트엔드 (HTML, CSS, JS)
+│   ├── static/
+│   │   ├── css/
+│   │   ├── js/
+│   │   └── images/
+│   └── *.html
+├── server/                 # 백엔드 (Node.js, Express)
+│   ├── controllers/        # 비즈니스 로직
+│   ├── routes/             # API 라우트
+│   ├── db/                 # MongoDB 연결 모듈
+│   └── server.js
+└── data/                   # CSV 데이터 (import용)
+
 
 ---
 
