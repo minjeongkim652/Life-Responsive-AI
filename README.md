@@ -24,10 +24,11 @@ Python 3.10+ 환경에서 실행합니다.
 ```bash
 cd ai
 python scripts/generate_demo_data.py
+python scripts/preprocess_demo_data.py
 python scripts/run_demo.py
 ```
 
-`ai/data/results/today_summary.csv`와 가구별 이력 CSV가 만들어집니다. 결과 이력은 `.gitignore`로 제외되어, 실제 운영 데이터를 실수로 커밋하지 않도록 했습니다. 저장소에는 화면을 바로 확인할 수 있도록 비식별 데모 요약 결과만 포함합니다.
+`generate_demo_data.py`는 정상·사용량 급감·급증·결측·0값 계량 오류 시나리오가 담긴 원천 데이터를 만듭니다. `preprocess_demo_data.py`는 결측/0값만 직전 7일 중앙값으로 보정하고, 실제 생활 이상(급감·급증)은 제거하지 않습니다. `ai/data/results/today_summary.csv`와 가구별 이력 CSV가 만들어집니다. 결과 이력은 `.gitignore`로 제외되어, 실제 운영 데이터를 실수로 커밋하지 않도록 했습니다. 저장소에는 화면을 바로 확인할 수 있도록 비식별 데모 요약 결과만 포함합니다.
 
 ### 2. 웹 화면 실행
 

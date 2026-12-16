@@ -2,6 +2,7 @@
 .env.*
 !.env.example
 .DS_Store
+/.idea/
 ._*
 .AppleDouble
 Thumbs.db
@@ -14,3 +15,5 @@ ai/models/
 ai/data/results/*.csv
 ai/data/results/history/
 !ai/data/results/.gitkeep
+ai/data/demo/electricity_usage_raw.csv
+ai/data/demo/preprocessing_report.csv
