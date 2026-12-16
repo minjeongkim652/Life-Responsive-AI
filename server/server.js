@@ -8,7 +8,7 @@ const path = require('path');
 
 const app = express();
 
-// ✅ DB 연결
+// MongoDB가 없어도 AI 결과 데모 페이지는 실행할 수 있다.
 connectDB();
 
 // ✅ 기본 미들웨어
@@ -18,23 +18,21 @@ app.use(express.urlencoded({ extended: true }));
 app.set('trust proxy', 1);
 
 // ✅ 세션 설정
-app.use(
-    session({
-        secret: process.env.SESSION_SECRET || 'a-very-strong-secret',
+const sessionOptions = {
+        secret: process.env.SESSION_SECRET || 'development-only-secret-change-me',
         resave: false,
         saveUninitialized: false,
-        store: MongoStore.create({
-            mongoUrl: process.env.MONGO_URI || 'mongodb://localhost:27017/crud_app',
-            collectionName: 'sessions',
-        }),
         cookie: {
-            secure: false, // 로컬 개발에서는 false
+            secure: process.env.NODE_ENV === 'production',
             httpOnly: true,
             sameSite: 'lax',
             maxAge: 1000 * 60 * 60 * 24, // 1일
         },
-    })
-);
+};
+if (process.env.MONGO_URI) {
+    sessionOptions.store = MongoStore.create({ mongoUrl: process.env.MONGO_URI, collectionName: 'sessions' });
+}
+app.use(session(sessionOptions));
 
 // ✅ API 라우트 등록
 const authRoutes = require('./routes/authRoutes');
