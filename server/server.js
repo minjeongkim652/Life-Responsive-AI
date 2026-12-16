@@ -8,9 +8,6 @@ const path = require('path');
 
 const app = express();
 
-// MongoDB가 없어도 AI 결과 데모 페이지는 실행할 수 있다.
-connectDB();
-
 // ✅ 기본 미들웨어
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
@@ -62,8 +59,20 @@ app.get('/', (req, res) => {
     res.sendFile(path.join(__dirname, '../client/html/index.html'));
 });
 
-// ✅ 서버 실행
 const PORT = process.env.PORT || 5002;
-app.listen(PORT, () => {
-    console.log(`✅ Server is running on http://127.0.0.1:${PORT}`);
-});
+
+// MongoDB URI가 설정된 경우, 연결이 확인된 뒤에만 회원 기능 서버를 시작한다.
+const startServer = async () => {
+    const databaseConnected = await connectDB();
+    if (process.env.MONGO_URI && !databaseConnected) {
+        console.error('❌ MongoDB 연결에 실패해 서버를 시작하지 않습니다. .env의 URI와 Atlas IP Access List를 확인하세요.');
+        process.exitCode = 1;
+        return;
+    }
+
+    app.listen(PORT, () => {
+        console.log(`✅ Server is running on http://127.0.0.1:${PORT}`);
+    });
+};
+
+startServer();
