@@ -39,9 +39,10 @@ python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements-ml.txt
 python scripts/train_lstm_demo.py
+python scripts/compare_models.py
 ```
 
-학습 모델과 스케일러는 `ai/models/`, 평가 결과는 `ai/data/results/lstm_evaluation.csv`에 생성되며 Git에는 포함되지 않습니다.
+학습 모델과 스케일러는 `ai/models/`, 평가 결과는 `ai/data/results/lstm_evaluation.csv`에 생성되며 Git에는 포함되지 않습니다. `compare_models.py`는 LSTM과 7일 이동평균 기준선을 **동일한 시간순 검증 행**에서 비교해 MAE/MAPE와 시나리오별 LSTM 우세 비율을 출력합니다.
 
 ### 2. 웹 화면 실행
 
