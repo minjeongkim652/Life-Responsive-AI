@@ -8,6 +8,7 @@
 Thumbs.db
 *.log
 venv/
+.venv/
 __pycache__/
 *.pyc
 server/node_modules/

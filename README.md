@@ -30,6 +30,19 @@ python scripts/run_demo.py
 
 `generate_demo_data.py`는 정상·사용량 급감·급증·결측·0값 계량 오류 시나리오가 담긴 원천 데이터를 만듭니다. `preprocess_demo_data.py`는 결측/0값만 직전 7일 중앙값으로 보정하고, 실제 생활 이상(급감·급증)은 제거하지 않습니다. `ai/data/results/today_summary.csv`와 가구별 이력 CSV가 만들어집니다. 결과 이력은 `.gitignore`로 제외되어, 실제 운영 데이터를 실수로 커밋하지 않도록 했습니다. 저장소에는 화면을 바로 확인할 수 있도록 비식별 데모 요약 결과만 포함합니다.
 
+### 1-1. LSTM 학습·평가 (선택)
+
+합성 데이터로 LSTM을 실제 학습하고, 시간순 검증 구간의 MAE/MAPE를 출력합니다. macOS에서는 CPU 학습으로 실행합니다.
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements-ml.txt
+python scripts/train_lstm_demo.py
+```
+
+학습 모델과 스케일러는 `ai/models/`, 평가 결과는 `ai/data/results/lstm_evaluation.csv`에 생성되며 Git에는 포함되지 않습니다.
+
 ### 2. 웹 화면 실행
 
 ```bash
