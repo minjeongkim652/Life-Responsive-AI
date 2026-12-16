@@ -1,5 +1,6 @@
 const mongoose = require('mongoose');
-const bcrypt = require('bcrypt');
+// bcryptjs is pure JavaScript, so the demo runs without platform-specific binaries.
+const bcrypt = require('bcryptjs');
 
 const UserSchema = new mongoose.Schema(
   {
