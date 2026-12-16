@@ -1,7 +1,17 @@
 const User = require('../models/User');
+const { isDatabaseReady } = require('../db/connection');
+
+const requireDatabase = (res) => {
+    if (isDatabaseReady()) return true;
+    res.status(503).json({
+        message: '회원 기능은 MongoDB 연결 후 사용할 수 있습니다. server/.env의 MONGO_URI를 설정하고 서버를 다시 시작하세요.',
+    });
+    return false;
+};
 
 // 회원가입
 exports.signup = async (req, res) => {
+    if (!requireDatabase(res)) return;
     const { username, password, password_2, userbirth, userid, useraddress, email } = req.body;
 
     if (!username || !password || !password_2 || !userbirth || !userid || !useraddress || !email) {
@@ -12,25 +22,29 @@ exports.signup = async (req, res) => {
     }
 
     try {
-        const existingUser = await User.findOne({ $or: [{ userid }, { email }] });
+        const normalizedUserId = userid.trim().toLowerCase();
+        const normalizedEmail = email.trim().toLowerCase();
+        const existingUser = await User.findOne({ $or: [{ userid: normalizedUserId }, { email: normalizedEmail }] });
         if (existingUser) {
             return res.status(400).json({ message: '이미 등록된 아이디 또는 이메일입니다.' });
         }
 
-        const newUser = new User({ username, password, userbirth, userid, useraddress, email });
+        const newUser = new User({ username: username.trim(), password, userbirth, userid: normalizedUserId, useraddress: useraddress.trim(), email: normalizedEmail });
         await newUser.save();
 
         res.status(201).json({ message: '회원가입이 완료되었습니다. 로그인해주세요.' });
     } catch (error) {
-        res.status(500).json({ message: '서버 오류 발생', error: error.message });
+        res.status(500).json({ message: '회원가입 처리 중 오류가 발생했습니다.' });
     }
 };
 
 // 로그인
 exports.login = async (req, res) => {
+    if (!requireDatabase(res)) return;
     const { userid, password } = req.body;
+    if (!userid || !password) return res.status(400).json({ message: '아이디와 비밀번호를 입력해주세요.' });
     try {
-        const user = await User.findOne({ userid });
+        const user = await User.findOne({ userid: userid.trim().toLowerCase() });
         if (!user) return res.status(401).json({ message: '존재하지 않는 아이디입니다.' });
 
         const isMatch = await user.comparePassword(password);
@@ -42,7 +56,7 @@ exports.login = async (req, res) => {
 
         res.status(200).json({ message: '로그인 성공', user: { username: user.username, userid: user.userid } });
     } catch (error) {
-        res.status(500).json({ message: '서버 오류 발생', error: error.message });
+        res.status(500).json({ message: '로그인 처리 중 오류가 발생했습니다.' });
     }
 };
 
@@ -66,20 +80,22 @@ exports.checkUser = (req, res) => {
 
 // 아이디 중복 체크
 exports.checkUserId = async (req, res) => {
+    if (!requireDatabase(res)) return;
     const { userid } = req.body;
     if (!userid) {
         return res.status(400).json({ message: '아이디를 입력해주세요.' });
     }
     try {
-        const user = await User.findOne({ userid });
+        const user = await User.findOne({ userid: userid.trim().toLowerCase() });
         res.json({ available: !user });
     } catch (error) {
-        res.status(500).json({ message: '서버 오류 발생', error: error.message });
+        res.status(500).json({ message: '아이디 확인 중 오류가 발생했습니다.' });
     }
 };
 
 // 아이디 찾기
 exports.findId = async (req, res) => {
+    if (!requireDatabase(res)) return;
     const { username, userbirth } = req.body;
     if (!username || !userbirth) {
         return res.status(400).json({ message: '이름과 생년월일을 입력해주세요.' });
@@ -97,6 +113,7 @@ exports.findId = async (req, res) => {
 
 // 비밀번호 찾기
 exports.findPassword = async (req, res) => {
+    if (!requireDatabase(res)) return;
     const { userid, email } = req.body;
     if (!userid || !email) {
         return res.status(400).json({ message: '아이디와 이메일을 입력해주세요.' });

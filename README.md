@@ -37,7 +37,11 @@ npm install
 npm start
 ```
 
-브라우저에서 `http://127.0.0.1:5002/anomaly_detection.html`을 엽니다. MongoDB 없이도 이상 탐지 결과 화면은 확인할 수 있습니다. 회원·연락망·공지·사용량 조회 기능까지 사용하려면 `.env.example`을 `.env`로 복사한 뒤 MongoDB URI와 세션 시크릿을 설정하세요.
+브라우저에서 `http://127.0.0.1:5002/anomaly_detection.html`을 엽니다. MongoDB 없이도 이상 탐지 결과 화면은 확인할 수 있습니다.
+
+### 3. 회원가입·로그인용 MongoDB 연결 (선택)
+
+MongoDB Atlas에서 무료 클러스터를 만든 뒤, `server/.env.example`을 `server/.env`로 복사합니다. Atlas의 연결 문자열을 `MONGO_URI`에 넣고 `SESSION_SECRET`은 긴 임의 문자열로 변경한 다음 서버를 다시 시작하세요. 연결 상태는 `http://127.0.0.1:5002/api/health`에서 확인할 수 있습니다.
 
 ## 모델 선택에 대한 메모
 

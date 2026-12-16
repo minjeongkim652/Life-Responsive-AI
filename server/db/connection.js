@@ -17,4 +17,6 @@ const connectDB = async () => {
     }
 };
 
-module.exports = connectDB;
+const isDatabaseReady = () => mongoose.connection.readyState === 1;
+
+module.exports = { connectDB, isDatabaseReady };

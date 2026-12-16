@@ -1,4 +1,4 @@
-const AUTH_API_URL = 'http://127.0.0.1:5002/api/auth';
+const AUTH_API_URL = '/api/auth';
 
 // Daum 주소 검색 API 함수
 function execDaumPostcode() {
@@ -93,7 +93,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     alert(data.message);
                     window.location.href = 'login.html';
                 } else {
-                    if(resultEl) resultEl.innerText = `❌ ${data.message}`;
+                if(resultEl) resultEl.innerText = `❌ ${data.message}`;
                     else alert(`회원가입 실패: ${data.message}`);
                 }
             } catch (err) {

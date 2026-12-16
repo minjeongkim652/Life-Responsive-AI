@@ -26,8 +26,9 @@
           <label for="userid">아이디</label>
           <div class="input-group">
             <input type="text" name="userid" id="userid" required pattern="[a-z]+" title="아이디는 영어 소문자로만 생성 가능합니다.">
+            <button type="button" id="check-id-btn">중복 확인</button>
           </div>
-          <p class="userid-check-message"></p>
+          <p id="check-result" class="userid-check-message" aria-live="polite"></p>
         </div>
 
         <div class="form-group">
@@ -72,6 +73,7 @@
         </div>
 
         <input type="submit" value="회원가입">
+        <p id="result" class="form-hint invalid" aria-live="polite"></p>
       </form>
     </div>
   </main>
