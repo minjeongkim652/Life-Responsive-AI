@@ -98,6 +98,11 @@
   font-size: 0.85rem;
 }
 
+.model-chip {
+  background: #e8f0fe;
+  color: #1a5fb4;
+}
+
 #tableWrap {
   overflow-x: auto;
 }
@@ -147,6 +152,20 @@ tbody tr:hover {
   background-color: var(--success-color);
   color: white;
 }
+
+.quality {
+  padding: 0.25rem 0.5rem;
+  border-radius: 12px;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.quality.ok { background: #e7f6ea; color: #187a32; }
+.quality.review { background: #fff3cd; color: #855d00; }
+.reason { white-space: normal; min-width: 150px; color: #495057; }
+.review-cell { min-width: 160px; }
+.review-status { padding: 0.35rem; border: 1px solid var(--border-color); border-radius: 5px; }
+.review-save { margin-left: 0.25rem; padding: 0.35rem 0.5rem; border: 0; border-radius: 5px; cursor: pointer; background: var(--primary-color); color: white; }
 
 .empty {
   text-align: center;

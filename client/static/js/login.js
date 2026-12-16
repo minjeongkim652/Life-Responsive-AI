@@ -1,6 +1,6 @@
 // client/static/js/login.js
 
-const AUTH_API_URL = 'http://127.0.0.1:5002/api/auth';
+const AUTH_API_URL = '/api/auth';
 
 document.addEventListener('DOMContentLoaded', () => {
     const rememberIdCheckbox = document.getElementById('remember-id');

@@ -1,31 +1,20 @@
-
-# Dependencies
-/node_modules
-
-# Environment variables
 .env
 .env.*
 !.env.example
-
-# Log files
-npm-debug.log*
-*.log
-
-# OS generated files
 .DS_Store
-.DS_Store?
+/.idea/
 ._*
 .AppleDouble
-.LSOverride
 Thumbs.db
-
-# Old Python environment
-/venv/
-
+*.log
 venv/
+.venv/
 __pycache__/
 *.pyc
-data/raw/
-data/processed/
-data/processed_by_house/
-outputs/
+server/node_modules/
+ai/models/
+ai/data/results/*.csv
+ai/data/results/history/
+!ai/data/results/.gitkeep
+ai/data/demo/electricity_usage_raw.csv
+ai/data/demo/preprocessing_report.csv

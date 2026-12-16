@@ -1,0 +1,2 @@
+# The portfolio demo uses Python's standard library only.
+# No package installation is required.
