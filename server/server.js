@@ -42,6 +42,7 @@ const noticeRoutes = require('./routes/noticeRoutes');
 const dashboardRoutes = require('./routes/dashboardRoutes');
 const usageRoutes = require('./routes/usageRoutes');
 const predictionRoutes = require('./routes/predictionRoutes'); // ✅ 추가
+const alertRoutes = require('./routes/alertRoutes');
 
 app.use('/api/auth', authRoutes);
 app.use('/api/contacts', contactRoutes);
@@ -49,6 +50,7 @@ app.use('/api/notices', noticeRoutes);
 app.use('/api/dashboard', dashboardRoutes);
 app.use('/api/usage', usageRoutes);
 app.use('/api/predictions', predictionRoutes); // ✅ 추가 (AI 예측 결과 전용)
+app.use('/api/alerts', alertRoutes);
 
 // ✅ 프론트엔드 정적 파일 서빙
 app.use('/static', express.static(path.join(__dirname, '../client/static')));

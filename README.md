@@ -47,6 +47,18 @@ python scripts/predict_lstm_demo.py
 
 `predict_lstm_demo.py`는 LSTM의 예측값·실제값·변화율·판정 근거를 기존 Express API가 읽는 `today_summary.csv`와 가구별 이력 파일로 내보냅니다. 서버를 실행하면 `/api/predictions/today`와 이상 감지 화면에서 LSTM 결과를 확인할 수 있습니다.
 
+### 원클릭 실행
+
+LSTM 데모 전체 과정을 한 번에 재현하려면 프로젝트 루트에서 실행합니다.
+
+```bash
+ai/.venv/bin/python ai/scripts/run_pipeline.py
+```
+
+이 명령은 합성 데이터 생성, 결측/0값 보정, LSTM 학습·평가, 기준선 비교, 대시보드 예측 파일 생성을 순서대로 실행합니다.
+
+로그인한 사용자는 이상 감지 화면에서 알림을 `미확인`, `연락 시도`, `정상 확인`, `오탐`으로 처리하고 메모를 남길 수 있습니다. 이 이력은 MongoDB의 `alertreviews` 컬렉션에 저장됩니다.
+
 ### 2. 웹 화면 실행
 
 ```bash
